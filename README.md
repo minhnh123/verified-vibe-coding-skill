@@ -1,0 +1,198 @@
+# Verified Vibe Coding (`v1.0.0`)
+
+![Version](https://img.shields.io/badge/version-v1.0.0-2563eb)
+![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
+![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
+![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
+
+A stack-agnostic, reusable **Antigravity Skill** that turns loose vibe coding into running, test-verified software in **two beats**: a single-turn kickoff interview that locks a 3-layer `ACCEPTANCE.md` contract (plus optional Dual-Track Skill/Plugin suggestions), followed by autonomous implementation, tiered verification (`Static → Logic → Runtime`), bounded self-repair, and clean **Model-to-Future-Model** escalation via `impossible.md`.
+
+---
+
+## Why This Skill Exists
+
+Unstructured AI coding loops often drift out of scope, skip tests, weaken assertions to force green builds, or burn tokens retrying the same broken guess. **Verified Vibe Coding** solves those failure modes without heavy multi-persona overhead:
+
+- **One interview, one approval, then hands-off execution** — minimal friction for MVPs and multi-file features.
+- **Evidence before claims** — every `PASS` requires fresh command output on the final code state (`IDENTIFY → RUN → READ → VERIFY → CLAIM`).
+- **Hard failure boundaries** — stops cleanly with a structured handoff packet instead of looping endlessly or breaking passing code.
+- **Token-lean by design** — uses Antigravity **Progressive Disclosure** so only lightweight YAML metadata is loaded at startup; references and templates load strictly on demand.
+
+---
+
+## Core Capabilities
+
+### 1. Two-Beat Lifecycle
+- **Beat 1 — Kickoff, Contract & Single Approval:**
+  1. Silently scans the workspace (`Greenfield` vs. `Brownfield`) to detect existing manifests, scripts, and tests without asking redundant questions.
+  2. Runs **one compact interview** covering Stack & Runtime, MVP Scope (`In Scope`), Environment Constraints, and Explicit Exclusions (`Out of Scope`) — with `(Recommended)` defaults and a one-reply fast-forward option.
+  3. Drafts a concise Implementation Plan and fills `ACCEPTANCE.md` (`Status: DRAFT`) with zero placeholders.
+  4. Runs **Dual-Track Ecosystem Discovery** and appends a compact recommendation matrix directly beneath the Plan.
+  5. **Stops once** for explicit user approval before writing production code or installing add-ons.
+- **Beat 2 — Autonomous Build, Verify & Bounded Repair:**
+  1. Transitions `ACCEPTANCE.md` from `DRAFT` → `APPROVED` → `IN_PROGRESS`.
+  2. Installs approved workspace-scoped add-on skills (after safety inspection), implements vertically, and pairs every `MUST` scenario with automated tests.
+  3. Runs Layer 2 gates strictly in order: **`Static → Logic → Runtime`**.
+  4. Self-repairs with distinct root-cause hypotheses under dual hard caps (**5 rounds/issue**, **15 rounds/session**).
+  5. Finishes with an evidence-backed **`PASSED`** report (plus unchecked Layer 3 `Human Check` items) or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
+
+### 2. Three-Layer Verification Contract (`ACCEPTANCE.md`)
+- **Layer 1 — Behavioral Scenarios (`Given–When–Then`):** Observable user flows (`AC-001`, `AC-002`, ...) with `MUST`/`SHOULD` priority, edge cases, and linked checks.
+- **Layer 2 — Automated Verification Gates (`GATE-01`..`GATE-07`):** Stack-adapted commands run in tier order (`Static`: install/build/typecheck/lint → `Logic`: unit/integration/E2E → `Runtime`: self-contained smoke test). Unused gates require explicit `N/A` rationale.
+- **Layer 3 — Human Check (Subjective Review):** Visual polish, UX feel, copy tone, and domain nuances. The agent **never auto-checks** Layer 3 items; they stay reserved for human review.
+
+### 3. Dual-Track Ecosystem Discovery (Built Into Beat 1)
+Automatically surfaces high-value add-ons inside the same Beat 1 approval message — no extra interview turn:
+- **Track A — Core Engineering (`Project Type` + `Project Stack`):** Evaluates 6 pillars (`UI / UX & Accessibility`, `Security`, `Performance & Optimization`, `Code Quality & Architecture`, `Workflow & Testing`, `Token & Context Efficiency`), audits existing tools as `Covered` vs. `Gap` (including `verified-vibe-coding` itself), and proposes only **Reputable**, **High-Adoption**, **Actively Maintained** (6–12 months) candidates — **max 4 new**.
+- **Track B — Domain / Theme / Niche Fit (Initial Prompt):** Extracts distinctive themes, cultural aesthetics, or specialized domains from the user's opening prompt. Permits low-star skills only with **3 mandatory guardrails**:
+  1. Explicit `Niche / Low-Star` label with real star count and update date.
+  2. Declarative-first preference; executable scripts/hooks require the **`Manual Review Required`** flag and are never auto-run.
+  3. **Pre-Activation Content Inspection** for prompt injection, secret access, data exfiltration, or `ACCEPTANCE.md` bypasses.
+- **Zero Fabrication & Token Budget Guardrail:** Unverifiable metrics are marked `Unverified` (never invented). Capped at **1 candidate per `Gap`** (max 4 Track A + max 2 Track B), advising users to install only **2–4 essentials** under strict **Orchestrator Precedence**.
+
+### 4. Tiered Verification, Anti-Cheat & Bounded Repair
+- **Zero Cross-Tier Overlap:** Fix all `Static` failures before debugging `Logic`; fix all `Logic` failures before debugging `Runtime`.
+- **Dual Repair Caps:** Max **5 distinct-hypothesis rounds per stuck `AC-XXX`/`GATE-XX`**, and max **15 total repair rounds per session**.
+- **Early Circuit Breakers:** Stop immediately at Round 0–1 for `EXTERNAL_BLOCKER`, `SPEC_CONFLICT`, or `GUARDRAIL_HIT` instead of burning tokens.
+- **Non-Negotiable Anti-Cheat Rules:** No deleting/skipping/commenting out tests, no `.only`/`xfail`, no weakening lint/type configs, no hardcoded stubs or unwired `TODO` handlers, and mandatory rollback proof if an experiment breaks passing gates.
+
+### 5. Safe Escalation & Model-to-Future-Model Handoff (`impossible.md` + Mode B)
+When execution stops safely, every `IMP-XXX` entry is routed to an explicit `Owner`:
+- **`FUTURE_MODEL` (`MAX_ROUNDS_REACHED`, `SESSION_CAP_REACHED`):** Preserves a `Future-Model Handoff Snapshot`, `Do-Not-Repeat Dead Ends`, exact failing output, and a brief for a stronger/newer model.
+- **`HUMAN` (`EXTERNAL_BLOCKER`, `SPEC_CONFLICT`, `GUARDRAIL_HIT`):** Lists concrete Option A / Option B unblocking steps and the exact re-verification command.
+
+Hand an existing `impossible.md` back to a newer model to trigger **Mode B — Resume & Solve**: it skips the Beat 1 interview, reproduces the failure, avoids prior dead ends, uses a fresh `5/15` budget, and either resolves the blocker (`RESOLVED`) or **appends** a new `Model Attempt Block` without overwriting earlier history.
+
+### 6. Language Policy & Non-Activation Rules
+- **Internal artifacts in English** (`SKILL.md`, references, `ACCEPTANCE.md`, `impossible.md`, code, tests) for accuracy and token efficiency.
+- **User communication in the user's language** (defaulting to **Vietnamese** unless the user writes in another language).
+- **Intentionally skipped** for trivial tasks: typo fixes, 1–2 line edits, minor formatting tweaks, quick Q&A, and read-only reviews.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── README.md
+├── ACCEPTANCE.md                                           # Original reference template
+├── impossible.md                                           # Original reference template
+└── .agents/
+    └── skills/
+        └── verified-vibe-coding/
+            ├── SKILL.md                                    # Core entrypoint & Progressive Disclosure map
+            ├── references/
+            │   ├── kickoff-interview.md                    # Beat 1: repo scan, 1-turn interview, defaults, DRAFT checklist
+            │   ├── stack-gates-catalog.md                  # Layer 2 command catalog (Web, API, CLI, Script, Mobile)
+            │   ├── ecosystem-discovery.md                  # Beat 1: Dual-Track discovery, safety inspection, Orchestrator Precedence
+            │   └── autonomous-loop-protocol.md             # Beat 2 & Mode B: tiered loop, 5/15 caps, circuit breakers, reports
+            └── templates/
+                ├── ACCEPTANCE.md                           # 3-layer verification contract template
+                └── impossible.md                           # Escalation & Model-to-Future-Model handoff template
+```
+
+### Progressive Disclosure Map
+
+| File | Loaded When | Purpose |
+| --- | --- | --- |
+| [SKILL.md](./.agents/skills/verified-vibe-coding/SKILL.md) | On skill activation | Frontmatter, two-beat state machine, language policy, safety guardrails |
+| [kickoff-interview.md](./.agents/skills/verified-vibe-coding/references/kickoff-interview.md) | Beat 1 | Silent repo scan, single-turn interview, smart defaults matrix |
+| [stack-gates-catalog.md](./.agents/skills/verified-vibe-coding/references/stack-gates-catalog.md) | Beat 1 (and Beat 2 if adapting) | Stack-agnostic `GATE-01`..`GATE-07` commands and smoke-test rules |
+| [ACCEPTANCE.md template](./.agents/skills/verified-vibe-coding/templates/ACCEPTANCE.md) | Beat 1 | Copied to project root as the live verification contract |
+| [ecosystem-discovery.md](./.agents/skills/verified-vibe-coding/references/ecosystem-discovery.md) | Beat 1 (after stack confirmed) | Dual-Track matrix (Track A max 4 + Track B max 2), safety & precedence |
+| [autonomous-loop-protocol.md](./.agents/skills/verified-vibe-coding/references/autonomous-loop-protocol.md) | Beat 2 & Resume Mode | Tiered execution, dual caps, anti-cheat audit, Mode B resume, report formats |
+| [impossible.md template](./.agents/skills/verified-vibe-coding/templates/impossible.md) | Beat 2 (on trigger) & Resume Mode | Structured blocker log with `Owner` routing and handoff snapshot |
+
+---
+
+## Installation in Antigravity
+
+Clone this repository first:
+
+```bash
+git clone https://github.com/minhnh123/verified-vibe-coding-skill.git
+```
+
+Then choose one of three installation methods:
+
+### Option 1 — Global Registration via `skills.json` (Recommended, Zero Duplication)
+Updates pulled into the cloned repository automatically apply to every project.
+
+Create or edit `~/.gemini/config/skills.json` (Windows: `%USERPROFILE%\.gemini\config\skills.json`):
+
+```json
+{
+  "entries": [
+    {
+      "path": "C:/path/to/your-repo/.agents/skills"
+    }
+  ]
+}
+```
+
+*(On macOS/Linux, use an absolute path such as `"/home/you/skills/verified-vibe-coding-repo/.agents/skills"`. Use forward slashes `/` in JSON on Windows.)*
+
+### Option 2 — Global Copy (Machine-Wide Auto-Discovery)
+Copy the skill folder directly into `~/.gemini/config/skills/`:
+
+**macOS / Linux:**
+```bash
+mkdir -p ~/.gemini/config/skills
+cp -r .agents/skills/verified-vibe-coding ~/.gemini/config/skills/verified-vibe-coding
+```
+
+**Windows (PowerShell):**
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills" | Out-Null
+Copy-Item -Recurse -Force ".\.agents\skills\verified-vibe-coding" "$env:USERPROFILE\.gemini\config\skills\verified-vibe-coding"
+```
+
+### Option 3 — Per-Project / Team Sharing via VCS
+Copy `.agents/skills/verified-vibe-coding` into `<your-project>/.agents/skills/verified-vibe-coding` and commit it. Antigravity auto-discovers workspace skills for everyone who clones the project.
+
+---
+
+## Quick Start
+
+### Starting a New Project or Feature (2 Beats)
+1. Prompt Antigravity with your idea (e.g., *"Build a FastAPI task manager API with SQLite and pytest"* or *"Build a retro anime-themed Pomodoro web app with React"*).
+2. **Beat 1:** Answer the single-turn kickoff interview (or accept all `(Recommended)` defaults). Review the generated Plan, `ACCEPTANCE.md` (`DRAFT`), and optional Dual-Track Ecosystem Discovery table.
+3. Reply **once** to launch Beat 2:
+   - `"Approve plan + install #1, #2"` — or `"Approve plan, skip optional installs"`.
+4. **Beat 2:** Let the agent build, test, verify (`Static → Logic → Runtime`), and self-repair (up to `5` rounds/issue, `15` rounds/session). Review the final evidence report and check off Layer 3 (`Human Check`) yourself.
+
+### Resuming `OPEN` Blockers (Mode B)
+When a previous model stopped and wrote `impossible.md`:
+
+> *"Resume and solve all `OPEN` blockers with `Owner: FUTURE_MODEL` in `impossible.md`, then re-run full verification from `ACCEPTANCE.md`."*
+
+The agent skips Beat 1, reproduces the issue, avoids recorded dead ends, applies a fresh `5/15` budget, and updates both `impossible.md` and `ACCEPTANCE.md`.
+
+---
+
+## Authority & Safety Guardrails
+
+| Autonomous After Beat 1 Approval | Explicit User Approval Required |
+| --- | --- |
+| Create/edit source, test, config, and doc files in workspace | Bulk file or directory deletion |
+| Install project-local dependencies/packages | Modifying global OS, shell, or machine-level configs (`~/.gemini/config/`) |
+| Run local build, typecheck, lint, test, and smoke checks | Accessing real secrets, credentials, or production data |
+| Inspect approved workspace-scoped add-on skills | Paid external API calls or billable cloud resources |
+| Revert broken experimental edits during repair rounds | Real deployment, package publishing, or pushing to prod branches |
+| — | Downloading/installing any third-party Skill, Plugin, or MCP server |
+
+---
+
+## Compatibility & Release Notes
+
+- **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
+- **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.0.0`:**
+  - Two-beat workflow with single-turn kickoff interview and non-activation rules.
+  - 3-layer `ACCEPTANCE.md` verification contract (`Given–When–Then`, `Static → Logic → Runtime`, `Human Check`).
+  - Dual-Track Ecosystem Discovery (Track A strict engineering max 4 + Track B initial-prompt niche/theme max 2 with safety flags and pre-activation inspection).
+  - Dual-cap bounded repair (`5` rounds/issue, `15` rounds/session), anti-cheat & goal-backward audits, `impossible.md` `Owner` routing, and **Mode B** Model-to-Future-Model Handoff.
+
+## License
+
+Add your preferred license file (for example, `MIT`) before publishing publicly on GitHub.
