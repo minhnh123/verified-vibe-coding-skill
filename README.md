@@ -4,6 +4,7 @@
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
 ![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b)](./LICENSE)
 
 A stack-agnostic, reusable **Antigravity Skill** that turns loose vibe coding into running, test-verified software in **two beats**: a single-turn kickoff interview that locks a 3-layer `ACCEPTANCE.md` contract (plus optional Dual-Track Skill/Plugin suggestions), followed by autonomous implementation, tiered verification (`Static → Logic → Runtime`), bounded self-repair, and clean **Model-to-Future-Model** escalation via `impossible.md`.
 
@@ -75,12 +76,13 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 ```text
 .
 ├── README.md
+├── LICENSE                                                 # MIT License
 ├── ACCEPTANCE.md                                           # Original reference template
 ├── impossible.md                                           # Original reference template
 ├── assets/
 │   └── showcase/
-│       ├── platformer-level-1-overworld.png                # 2D platformer — Level 1-1 overworld
-│       ├── platformer-level-2-cavern.png                   # 2D platformer — Level 2-1 cavern
+│       ├── hyperdrive-drift-title-screen.png               # Hyperdrive Drift — 3D synthwave title & launch screen
+│       ├── hyperdrive-drift-gameplay-hud.png               # Hyperdrive Drift — 3D canyon gameplay & cockpit HUD
 │       ├── kazeanime-editorial-hero.png                    # KazeAnime — editorial hero spotlight
 │       └── kazeanime-search-catalog.png                    # KazeAnime — searchable 28-title catalog
 └── .agents/
@@ -180,20 +182,20 @@ The agent skips Beat 1, reproduces the issue, avoids recorded dead ends, applies
 
 Real projects built end-to-end with `verified-vibe-coding` starting from a single short prompt — from Beat 1 interview and `ACCEPTANCE.md` contract lock to autonomous implementation and verified runtime output.
 
-### 1. 2D Browser Platformer Game — Domain Engineering Upgrades + Game Attribute Breakdown
+### 1. Hyperdrive Drift (3D Synthwave Game) — Domain Engineering Upgrades + 3D Game Attribute Breakdown
 
-> "Use verified-vibe-coding to build a 2D browser platformer game."
+> "Use `verified-vibe-coding` to build **Hyperdrive Drift**, a 3D browser game with Three.js where you pilot a starship at high speed through a neon synthwave canyon, dodging obstacles and collecting boost energy rings — featuring crisp Outrun/Synthwave aesthetics (endless glowing grid track, striped retro sunset, glowing wireframe mountains), dynamic ship banking with thruster trails and FOV speed-line boost, shield & near-miss combo multiplier, minimalist cockpit HUD, and Web Audio API synth/engine audio."
 
 **What the Skill Produced:**
-- Proactively surfaced Beat 1 **Domain Engineering Upgrades** (e.g., Delta Time, Coyote Time & Input Buffering, Finite State Machine, AABB collision) alongside a Game **Domain Attribute Breakdown** covering visuals, audio, HUD, progression, and hazards.
-- Bound every accepted upgrade into verifiable `ACCEPTANCE.md` criteria and passed tiered `Static → Logic → Runtime` verification gates with zero fake passes.
-- Delivered playable multi-biome levels with a persistent HUD tracking level ID, hearts, coins, score, saved best score, timer, SFX toggle (`M`), and pause (`P`).
+- Applied **Domain Engineering Upgrades** and a 3D WebGL/Three.js **Domain Attribute Breakdown** in Beat 1, binding canyon visuals, physics/controls, shield/combo mechanics, and Web Audio synthesis into verifiable `AC-XXX` / `GATE-XX` requirements in `ACCEPTANCE.md` before autonomous implementation and tiered verification.
+- Built an interactive **Outrun/Synthwave 3D title screen and canyon runner** in Three.js featuring glowing magenta wireframe mountains, an endless neon grid track with bright side rails, a striped retro horizon sunset under a starry sky, and a shielded 3D starship trailing dual cyan thruster pulses.
+- Delivered a **minimalist translucent cockpit HUD** and launch flow displaying live `SCORE`, `BEST` high score (`18,232`) and distance (`145 M`), `COMBO` multiplier (`x1`), `360 KM/H` speedometer bar, `SHIELD ONLINE` status, `CHARGE` meter, keyboard control hints (`A`/`D` or `←`/`→`, `SPACE`, `P`, `M`), and quick `SFX ON` / `PAUSE` toggles.
 
-![2D browser platformer Level 1-1 overworld biome showing daytime sky, floating platforms, coins, spikes, and full HUD](./assets/showcase/platformer-level-1-overworld.png)
-*Level 1-1 (Overworld): daytime platforming stage with collectibles, spike hazards, and live HUD tracking hearts, coins, score, persistent best score, timer, SFX toggle (`M`), and pause (`P`).*
+![Hyperdrive Drift title screen overlaid on a 3D neon synthwave canyon with wireframe mountains, glowing grid track, SECTOR 1984 kicker, high score 18,232 badge, cyan-yellow LAUNCH button, and keyboard control hints](./assets/showcase/hyperdrive-drift-title-screen.png)
+*Title & Launch Overlay (`SECTOR 1984 // ENDLESS RUN`): live 3D neon canyon backdrop with glowing wireframe peaks, persisted `HIGH SCORE 18,232` readout, `LAUNCH` CTA, and steering/hyperdrive/pause/audio key hints.*
 
-![2D browser platformer Level 2-1 cavern biome showing stalactites, patrolling enemies, vertical platforms, spikes, and updated HUD](./assets/showcase/platformer-level-2-cavern.png)
-*Level 2-1 (Cavern): distinct subterranean biome featuring stalactites, patrolling enemies, multi-tier platforms, spikes, and continuous score/coin progression across levels.*
+![Hyperdrive Drift active 3D gameplay showing a shielded starship with dual cyan thruster trails racing down a glowing neon grid track between magenta wireframe canyon walls toward a striped retro sunset, framed by a minimalist cockpit HUD](./assets/showcase/hyperdrive-drift-gameplay-hud.png)
+*High-Speed Canyon Run & Cockpit HUD: Three.js Outrun scene with striped retro sunset, neon wireframe canyon, shielded starship with dual thruster trails, and HUD panels for `SCORE`, `BEST / M`, `COMBO x1`, `360 KM/H` speed, `SHIELD ONLINE`, `CHARGE`, `SFX ON`, and `PAUSE`.*
 
 ### 2. KazeAnime — Dual-Track Track B Niche Theme (Japanese Editorial UI) + Multi-Language Delivery
 
@@ -243,4 +245,4 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 
 ## License
 
-Add your preferred license file (for example, `MIT`) before publishing publicly on GitHub.
+Released under the [MIT License](./LICENSE).
