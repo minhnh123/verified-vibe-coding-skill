@@ -27,13 +27,43 @@ Select **only** the technical dimensions that genuinely apply to this project fr
 | **Automation / Data Script** | Pillars 2–6 *(skip `UI / UX & Accessibility`; emphasize Pillar 2 safety & Pillar 5 idempotency)* |
 | **Library / SDK** | Pillars 2–6 *(skip `UI / UX & Accessibility`; emphasize Pillar 4 API contracts & Pillar 5 test coverage)* |
 
+### Step 1B — Domain Attribute Breakdown (Project-Type Decomposition)
+
+Before running Track B discovery, decompose the project's **specific domain / product category** into **5–8 core domain attributes** — explicitly surfacing critical attributes implied by the project type even when the user did not spell them out in the initial prompt.
+
+- **Dynamic Decomposition Examples** *(illustrative only — always derive attributes tailored to the user's actual project)*:
+  - **Game (2D / 3D):** Core Loop & Physics/Collision, Visuals/Sprites/Tilemap/Animation, Audio (SFX/BGM), Level/World Design, UI/HUD & Controls, Save/Progression/Economy, Shaders/VFX, Multiplayer/Netcode.
+  - **E-commerce / Booking / Transactional App:** Domain Data Integrity/Concurrency, Search & Filtering, Cart/Checkout or Scheduling Flow, Pricing/Rules Engine, Notifications/Webhooks, Role-Based Access, Audit/Reporting.
+  - **AI / Automation / CLI Tool:** Workflow/Pipeline Orchestration, Retry/Timeout & Failure Handling, Evaluation/Guardrails, Context/Token Cost Control, Structured Logging/Observability, Local Config/State Persistence.
+  - **Content / Editorial / Niche Theme Site:** Visual Aesthetic & Typography, Information Architecture, Search/Taxonomy, Media/Asset Optimization, Interactive States, Accessibility & Localization.
+- **Tag Every Derived Attribute:**
+  - `In Scope — Gap`: Needed for this MVP and not covered by existing tools or Track A; eligible for Track B lookup.
+  - `In Scope — Covered`: Already addressed by the chosen stack, installed workspace skills, or a Track A add-on.
+  - `Out of Scope (v1)`: Common for this domain but deferred from v1 — do **not** search or recommend add-ons for it, only note it for visibility so the user can opt in if needed.
+- **Anti-Bloat & Token-Budget Rule:** Breaking down 5–8 attributes is for **architectural visibility and sharper discovery**, NOT a license to install 5–8 add-ons. Select only the **top 2–3 highest-leverage `In Scope — Gap` attributes** for Track B add-on recommendations (prioritizing attributes where specialized guidance prevents costly rework), while keeping total suggested installs concise and advising the user to enable **2–4 add-ons total** across Track A + Track B.
+
 ### Track B — Domain / Theme / Niche Fit (Initial Prompt + Beat 1 Answers)
 Inspect the **user's initial project prompt** (plus any style, aesthetic, or domain details added during Beat 1 replies) to extract distinct niche signals:
 - Cultural or aesthetic themes (e.g., anime, manga, Japanese theme, retro/pixel, brutalist, editorial).
 - Specialized industry or technical domains (e.g., fintech, healthcare, game physics, audio/MIDI, GIS).
 - Specialized creative or media formats.
 
-If the request has no distinctive niche, theme, or specialized domain requirement, record **`None`** and skip Track B entirely.
+If the request has no distinctive niche, theme, or specialized domain requirement, record **`None`** and skip Track B entirely (unless `Step 1B` surfaces high-leverage `In Scope — Gap` domain attributes inherent to the product category).
+
+### Step 1B — Domain Attribute Breakdown (Project-Type Decomposition)
+
+Before running Track B discovery, decompose the project's **specific domain / product category** into **5–8 core domain attributes** — explicitly surfacing critical attributes implied by the project type even when the user did not spell them out in the initial prompt.
+
+- **Dynamic Decomposition Examples** *(illustrative only — always derive attributes tailored to the user's actual project)*:
+  - **Game (2D / 3D):** Core Loop & Physics/Collision, Visuals/Sprites/Tilemap/Animation, Audio (SFX/BGM), Level/World Design, UI/HUD & Controls, Save/Progression/Economy, Shaders/VFX, Multiplayer/Netcode.
+  - **E-commerce / Booking / Transactional App:** Domain Data Integrity/Concurrency, Search & Filtering, Cart/Checkout or Scheduling Flow, Pricing/Rules Engine, Notifications/Webhooks, Role-Based Access, Audit/Reporting.
+  - **AI / Automation / CLI Tool:** Workflow/Pipeline Orchestration, Retry/Timeout & Failure Handling, Evaluation/Guardrails, Context/Token Cost Control, Structured Logging/Observability, Local Config/State Persistence.
+  - **Content / Editorial / Niche Theme Site:** Visual Aesthetic & Typography, Information Architecture, Search/Taxonomy, Media/Asset Optimization, Interactive States, Accessibility & Localization.
+- **Tag Every Derived Attribute:**
+  - `In Scope — Gap`: Needed for this MVP and not covered by existing tools or Track A; eligible for Track B lookup.
+  - `In Scope — Covered`: Already addressed by the chosen stack, installed workspace skills, or a Track A add-on.
+  - `Out of Scope (v1)`: Common for this domain but deferred from v1 — do **not** search or recommend add-ons for it, only note it for visibility so the user can opt in if needed.
+- **Anti-Bloat & Token-Budget Rule:** Breaking down 5–8 attributes is for **architectural visibility and sharper discovery**, NOT a license to install 5–8 add-ons. Select only the **top 2–3 highest-leverage `In Scope — Gap` attributes** for Track B add-on recommendations (prioritizing attributes where specialized guidance prevents costly rework), while keeping total suggested installs concise and advising the user to enable **2–4 add-ons total** across Track A + Track B.
 
 ---
 
@@ -44,9 +74,10 @@ Before searching externally, audit what is **already available**:
 - Installed machine/built-in skills, plugins, and active MCP servers.
 - **`verified-vibe-coding` itself**, which already covers the core SDD/contract/bounded-loop baseline of `Workflow & Testing` and the Progressive Disclosure baseline of `Token & Context Efficiency`.
 
-Classify each active Track A pillar and Track B topic as:
-- **`Covered`:** Already adequately handled by an existing tool — record which tool(s) cover it. Avoid suggesting redundant add-ons unless a concrete, high-impact sub-gap remains (e.g., browser E2E testing or framework-specific security auditing).
-- **`Gap`:** No existing tool covers the project's concrete need — eligible for Step 3 lookup.
+Audit every active **Track A** pillar and every derived domain attribute from **Step 1B** (`Track B`):
+- **`Covered` (`In Scope — Covered` for Step 1B attributes):** Already adequately handled by the chosen stack, an existing tool, or a Track A add-on — record which tool(s) cover it. Avoid suggesting redundant add-ons unless a concrete, high-impact sub-gap remains (e.g., browser E2E testing or framework-specific security auditing).
+- **`Gap` (`In Scope — Gap` for Step 1B attributes):** No existing tool covers the project's concrete need — eligible for Step 3 lookup.
+- **`Out of Scope (v1)` (Step 1B attributes only):** Deferred from v1 — **never** search or recommend add-ons for it; keep it strictly for summary visibility.
 
 ---
 
@@ -61,7 +92,9 @@ Every Track A candidate **must pass all 3 trust criteria**:
 3. **Actively Maintained:** Regularly updated — prefer commits/releases within the last **6–12 months**. Strictly **reject** archived or long-unmaintained repositories.
 
 ### Track B — Domain / Theme / Niche Fit (Relaxed Star Rule + 3 Mandatory Guardrails)
-**Low-star skills are permitted** when they tightly match the project's domain, theme, or creative style from the initial prompt — provided **all 3 compensating guardrails** are strictly enforced:
+Search **only** for the **top 2–3 highest-leverage `In Scope — Gap` domain attributes** selected in **Step 1B** (together with any explicit domain/theme cues from the initial prompt). Never search for `Out of Scope (v1)` or `In Scope — Covered` attributes.
+
+**Low-star skills are permitted** when they tightly match the targeted `In Scope — Gap` attribute, domain, theme, or creative style — provided **all 3 compensating guardrails** are strictly enforced:
 1. **Explicit `Niche / Low-Star` Label:** Tag the candidate visibly as `Niche / Low-Star` in the `Trust Signals` column and display actual observed star count and last-updated date. Never obscure low adoption.
 2. **Declarative-First & `Manual Review Required` Flag:** Strongly prefer **declarative / instruction-only skills** (pure `SKILL.md`, design guidelines, theme tokens). If a candidate bundles executable scripts, shell hooks, or external install commands, you **must** add the **`Manual Review Required`** flag and **never** execute them automatically.
 3. **Pre-Activation Content Inspection:** After the user approves installing a `Niche / Low-Star` skill, inspect its `SKILL.md` and attached files **before** activating or applying it for:
@@ -80,6 +113,9 @@ Every Track A candidate **must pass all 3 trust criteria**:
 
 Place the matrix directly beneath the Implementation Plan and `ACCEPTANCE.md` summary inside the **same single Beat 1 approval message** (zero extra turns). Translate prose to the **user's language**, preserving exact names, types, URLs, flags, and paths.
 
+- **Compact Domain Attribute Summary (above the add-on table):** Include a tight 1-block summary of the 5–8 derived domain attributes grouped by `In Scope (Gap)`, `In Scope (Covered)`, and `Deferred (v1)` so the user immediately sees which project dimensions are being enhanced and which are intentionally left out of v1.
+- **Attribute-to-Add-on Traceability:** For every Track B row in the recommendation table, name the exact derived domain attribute it improves (e.g., `Track B — Game: Physics & Tilemap`, `Track B — Theme: Japanese Editorial UI`).
+
 ### Heading & Exact 7-Column Table
 
 **Project Quality Dimensions & Recommended Add-ons**
@@ -88,12 +124,12 @@ Place the matrix directly beneath the Implementation Plan and `ACCEPTANCE.md` su
 | --- | --- | --- | --- | --- | --- | --- |
 | — | `Track A — Workflow & Testing` | `Covered` | `verified-vibe-coding` (`Skill`) | Local / built-in orchestrator | Contract-driven flow, `Static → Logic → Runtime` gates, 5/15 repair caps | Already installed |
 | 1 | `Track A — <Dimension>` | `Gap` | `<name>` (`Skill` \| `Plugin/MCP`) **(Recommended)** | `<Publisher / ~stars / last update or Unverified>` | `<1 concrete MVP benefit>` | `<project>/.agents/skills/<skill-name>/` \| `<Marketplace card / workspace config>` |
-| 2 | `Track B — <Theme / Domain>` | `Gap` | `<name>` (`Skill`) | `<Author / ~stars / last update / Niche / Low-Star [, Manual Review Required]>` | `<1 concrete theme/domain benefit>` | `<project>/.agents/skills/<skill-name>/` |
+| 2 | `Track B — <Domain: Specific Attribute>` | `Gap` | `<name>` (`Skill`) | `<Author / ~stars / last update / Niche / Low-Star [, Manual Review Required]>` | `<1 concrete theme/domain benefit>` | `<project>/.agents/skills/<skill-name>/` |
 
 ### Selection Caps & Formatting Rules
 - Use `—` in `#` for `Covered` rows; number selectable `Gap` candidates sequentially (`1`..`N`).
 - Propose at most **1** best candidate per `Gap` dimension.
-- Total new add-on suggestions: at most **4 for Track A** + at most **2 for Track B** (`0` is valid when all dimensions are `Covered` or unverified).
+- Total new add-on suggestions: at most **4 for Track A** + at most **2–3 for Track B** (from the top `In Scope — Gap` domain attributes in Step 1B; `0` is valid when all dimensions are `Covered` or unverified).
 - Mark the **top 2–3 highest-impact** candidates overall with `(Recommended)`.
 
 ### Token Budget Advisory (Include Directly Under the Table)

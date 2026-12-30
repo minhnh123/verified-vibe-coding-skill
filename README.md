@@ -1,6 +1,6 @@
-# Verified Vibe Coding (`v1.0.0`)
+# Verified Vibe Coding (`v1.0.2`)
 
-![Version](https://img.shields.io/badge/version-v1.0.0-2563eb)
+![Version](https://img.shields.io/badge/version-v1.0.2-2563eb)
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
 ![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
@@ -25,7 +25,7 @@ Unstructured AI coding loops often drift out of scope, skip tests, weaken assert
 ### 1. Two-Beat Lifecycle
 - **Beat 1 — Kickoff, Contract & Single Approval:**
   1. Silently scans the workspace (`Greenfield` vs. `Brownfield`) to detect existing manifests, scripts, and tests without asking redundant questions.
-  2. Runs **one compact interview** covering Stack & Runtime, MVP Scope (`In Scope`), Environment Constraints, and Explicit Exclusions (`Out of Scope`) — with `(Recommended)` defaults and a one-reply fast-forward option.
+  2. Runs **one compact interview** covering Stack & Runtime, MVP Scope (`In Scope`), Environment Constraints, and Explicit Exclusions (`Out of Scope`) — with `(Recommended)` defaults and a one-reply fast-forward option. When the initial prompt is broad or non-technical, it also folds in **3–5 plain-language Domain Engineering Upgrades** (quick `Default` / numbers / `Skip` selection; skipped if already specified) and binds every accepted upgrade directly into verifiable `AC-XXX` / `GATE-XX` requirements in `ACCEPTANCE.md`.
   3. Drafts a concise Implementation Plan and fills `ACCEPTANCE.md` (`Status: DRAFT`) with zero placeholders.
   4. Runs **Dual-Track Ecosystem Discovery** and appends a compact recommendation matrix directly beneath the Plan.
   5. **Stops once** for explicit user approval before writing production code or installing add-ons.
@@ -44,11 +44,11 @@ Unstructured AI coding loops often drift out of scope, skip tests, weaken assert
 ### 3. Dual-Track Ecosystem Discovery (Built Into Beat 1)
 Automatically surfaces high-value add-ons inside the same Beat 1 approval message — no extra interview turn:
 - **Track A — Core Engineering (`Project Type` + `Project Stack`):** Evaluates 6 pillars (`UI / UX & Accessibility`, `Security`, `Performance & Optimization`, `Code Quality & Architecture`, `Workflow & Testing`, `Token & Context Efficiency`), audits existing tools as `Covered` vs. `Gap` (including `verified-vibe-coding` itself), and proposes only **Reputable**, **High-Adoption**, **Actively Maintained** (6–12 months) candidates — **max 4 new**.
-- **Track B — Domain / Theme / Niche Fit (Initial Prompt):** Extracts distinctive themes, cultural aesthetics, or specialized domains from the user's opening prompt. Permits low-star skills only with **3 mandatory guardrails**:
+- **Track B — Domain / Theme / Niche Fit (Initial Prompt + Domain Attribute Breakdown):** Decomposes the project category into **5–8 core domain attributes** (`Step 1B`: tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`), shows a **Compact Domain Attribute Summary** above the matrix with direct attribute-to-add-on traceability, and targets only the top **2–3 highest-leverage `In Scope — Gap` attributes** alongside initial-prompt themes. Permits low-star skills only with **3 mandatory guardrails**:
   1. Explicit `Niche / Low-Star` label with real star count and update date.
   2. Declarative-first preference; executable scripts/hooks require the **`Manual Review Required`** flag and are never auto-run.
   3. **Pre-Activation Content Inspection** for prompt injection, secret access, data exfiltration, or `ACCEPTANCE.md` bypasses.
-- **Zero Fabrication & Token Budget Guardrail:** Unverifiable metrics are marked `Unverified` (never invented). Capped at **1 candidate per `Gap`** (max 4 Track A + max 2 Track B), advising users to install only **2–4 essentials** under strict **Orchestrator Precedence**.
+- **Zero Fabrication & Token Budget Guardrail:** Unverifiable metrics are marked `Unverified` (never invented). Capped at **1 candidate per `Gap`** (max 4 Track A + max 2–3 Track B), advising users to install only **2–4 essentials** under strict **Orchestrator Precedence**.
 
 ### 4. Tiered Verification, Anti-Cheat & Bounded Repair
 - **Zero Cross-Tier Overlap:** Fix all `Static` failures before debugging `Logic`; fix all `Logic` failures before debugging `Runtime`.
@@ -77,6 +77,12 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 ├── README.md
 ├── ACCEPTANCE.md                                           # Original reference template
 ├── impossible.md                                           # Original reference template
+├── assets/
+│   └── showcase/
+│       ├── platformer-level-1-overworld.png                # 2D platformer — Level 1-1 overworld
+│       ├── platformer-level-2-cavern.png                   # 2D platformer — Level 2-1 cavern
+│       ├── kazeanime-editorial-hero.png                    # KazeAnime — editorial hero spotlight
+│       └── kazeanime-search-catalog.png                    # KazeAnime — searchable 28-title catalog
 └── .agents/
     └── skills/
         └── verified-vibe-coding/
@@ -96,10 +102,10 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 | File | Loaded When | Purpose |
 | --- | --- | --- |
 | [SKILL.md](./.agents/skills/verified-vibe-coding/SKILL.md) | On skill activation | Frontmatter, two-beat state machine, language policy, safety guardrails |
-| [kickoff-interview.md](./.agents/skills/verified-vibe-coding/references/kickoff-interview.md) | Beat 1 | Silent repo scan, single-turn interview, smart defaults matrix |
+| [kickoff-interview.md](./.agents/skills/verified-vibe-coding/references/kickoff-interview.md) | Beat 1 | Silent repo scan, single-turn interview, optional Domain Engineering Upgrades, smart defaults matrix |
 | [stack-gates-catalog.md](./.agents/skills/verified-vibe-coding/references/stack-gates-catalog.md) | Beat 1 (and Beat 2 if adapting) | Stack-agnostic `GATE-01`..`GATE-07` commands and smoke-test rules |
 | [ACCEPTANCE.md template](./.agents/skills/verified-vibe-coding/templates/ACCEPTANCE.md) | Beat 1 | Copied to project root as the live verification contract |
-| [ecosystem-discovery.md](./.agents/skills/verified-vibe-coding/references/ecosystem-discovery.md) | Beat 1 (after stack confirmed) | Dual-Track matrix (Track A max 4 + Track B max 2), safety & precedence |
+| [ecosystem-discovery.md](./.agents/skills/verified-vibe-coding/references/ecosystem-discovery.md) | Beat 1 (after stack confirmed) | Dual-Track matrix + Domain Attribute Breakdown (Track A max 4 + Track B max 2–3), safety & precedence |
 | [autonomous-loop-protocol.md](./.agents/skills/verified-vibe-coding/references/autonomous-loop-protocol.md) | Beat 2 & Resume Mode | Tiered execution, dual caps, anti-cheat audit, Mode B resume, report formats |
 | [impossible.md template](./.agents/skills/verified-vibe-coding/templates/impossible.md) | Beat 2 (on trigger) & Resume Mode | Structured blocker log with `Owner` routing and handoff snapshot |
 
@@ -170,6 +176,42 @@ The agent skips Beat 1, reproduces the issue, avoids recorded dead ends, applies
 
 ---
 
+## Showcase — From One-Line Prompt to Verified App
+
+Real projects built end-to-end with `verified-vibe-coding` starting from a single short prompt — from Beat 1 interview and `ACCEPTANCE.md` contract lock to autonomous implementation and verified runtime output.
+
+### 1. 2D Browser Platformer Game — Domain Engineering Upgrades + Game Attribute Breakdown
+
+> "Use verified-vibe-coding to build a 2D browser platformer game."
+
+**What the Skill Produced:**
+- Proactively surfaced Beat 1 **Domain Engineering Upgrades** (e.g., Delta Time, Coyote Time & Input Buffering, Finite State Machine, AABB collision) alongside a Game **Domain Attribute Breakdown** covering visuals, audio, HUD, progression, and hazards.
+- Bound every accepted upgrade into verifiable `ACCEPTANCE.md` criteria and passed tiered `Static → Logic → Runtime` verification gates with zero fake passes.
+- Delivered playable multi-biome levels with a persistent HUD tracking level ID, hearts, coins, score, saved best score, timer, SFX toggle (`M`), and pause (`P`).
+
+![2D browser platformer Level 1-1 overworld biome showing daytime sky, floating platforms, coins, spikes, and full HUD](./assets/showcase/platformer-level-1-overworld.png)
+*Level 1-1 (Overworld): daytime platforming stage with collectibles, spike hazards, and live HUD tracking hearts, coins, score, persistent best score, timer, SFX toggle (`M`), and pause (`P`).*
+
+![2D browser platformer Level 2-1 cavern biome showing stalactites, patrolling enemies, vertical platforms, spikes, and updated HUD](./assets/showcase/platformer-level-2-cavern.png)
+*Level 2-1 (Cavern): distinct subterranean biome featuring stalactites, patrolling enemies, multi-tier platforms, spikes, and continuous score/coin progression across levels.*
+
+### 2. KazeAnime — Dual-Track Track B Niche Theme (Japanese Editorial UI) + Multi-Language Delivery
+
+> "Use verified-vibe-coding to build a Japanese editorial-style anime discovery web app."
+
+**What the Skill Produced:**
+- Ran **Dual-Track Ecosystem Discovery** combining **Track A** core web/UI quality standards with **Track B** Japanese editorial niche aesthetic cues and a content-site **Domain Attribute Breakdown**.
+- Kept internal engineering artifacts (`ACCEPTANCE.md`, code, tests) in **English** while rendering natural **Vietnamese** UI copy tailored to the user's language policy.
+- Delivered an editorial hero spotlight with a `Washi` light/dark theme switcher, watchlist actions, quick-switch featured pills, and an interactive 28-title searchable catalog with multi-facet filtering and bespoke minimalist poster cards.
+
+![KazeAnime editorial hero view featuring Japanese geometric pattern backdrop, vertical kanji accent, custom lantern artwork card, watchlist CTA, quick-switch pills, and Washi theme toggle](./assets/showcase/kazeanime-editorial-hero.png)
+*Editorial Hero Spotlight: Japanese geometric backdrop, vertical kanji accent, custom minimalist lantern artwork card with hanko seal, watchlist CTA, quick-switch featured titles, and `Washi` theme toggle.*
+
+![KazeAnime interactive search and catalog view displaying 28 anime entries with keyword search, genre, season, status, sort filters, and bespoke Japanese minimalist poster cards](./assets/showcase/kazeanime-search-catalog.png)
+*Interactive Discovery Catalog: live filtering across `28 / 28` titles by keyword, genre, season, status, and sort order with custom minimalist poster cards, rating badges, and favorite toggles.*
+
+---
+
 ## Authority & Safety Guardrails
 
 | Autonomous After Beat 1 Approval | Explicit User Approval Required |
@@ -187,6 +229,12 @@ The agent skips Beat 1, reproduces the issue, avoids recorded dead ends, applies
 
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.0.2`:**
+  - Added **Domain Engineering Upgrades** (optional jargon-to-feature suggestions) in Beat 1: when a prompt is broad or non-technical, proactively suggests 3–5 plain-language engineering patterns (`Recommended (v1)` / `Optional (v2)`) with a quick `Default` / numbers / `Skip` reply shortcut, skipped automatically for detailed specs.
+  - Enforced mandatory contract binding so every accepted upgrade becomes concrete `AC-XXX` / `GATE-XX` checks in `ACCEPTANCE.md` and feeds into `Domain Attribute Breakdown`.
+- **Release `v1.0.1`:**
+  - Added **Domain Attribute Breakdown** (`Step 1B`) to Dual-Track Ecosystem Discovery: decomposes project categories into 5–8 domain attributes tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`.
+  - Added **Compact Domain Attribute Summary** above the recommendation matrix and explicit **Attribute-to-Add-on Traceability** on every Track B row (targeting the top 2–3 highest-leverage gaps while keeping total recommended installs concise at 2–4).
 - **Release `v1.0.0`:**
   - Two-beat workflow with single-turn kickoff interview and non-activation rules.
   - 3-layer `ACCEPTANCE.md` verification contract (`Given–When–Then`, `Static → Logic → Runtime`, `Human Check`).

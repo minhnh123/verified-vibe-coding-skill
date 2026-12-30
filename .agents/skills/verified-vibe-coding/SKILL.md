@@ -2,16 +2,17 @@
 name: verified-vibe-coding
 description: >-
   Guides stack-agnostic vibe coding from project kickoff to verified completion
-  in two beats: a single-turn interview producing a 3-layer ACCEPTANCE.md
-  contract (plus optional Dual-Track Ecosystem Discovery of core engineering
-  and domain/theme Skill/Plugin suggestions in the same approval gate),
-  followed by autonomous implementation, tiered verification (Static -> Logic
-  -> Runtime), and bounded self-repair (max 5 rounds/issue, 15 rounds/session)
-  with impossible.md escalation and Model-to-Future-Model handoff. Use for new
-  projects, MVPs, substantial multi-file features in Web, Mobile, Backend API,
-  CLI, or Automation Scripts, or when asked to resume and solve OPEN blockers
-  in an existing impossible.md. Do NOT use for typo fixes, quick Q&A, 1-2 line
-  edits, minor formatting tweaks, or read-only reviews.
+  in two beats: a single-turn interview (with optional Domain Engineering
+  Upgrades when broad) producing a 3-layer ACCEPTANCE.md contract (plus
+  optional Dual-Track Ecosystem Discovery with Domain Attribute Breakdown for
+  core engineering and domain/theme Skill/Plugin suggestions in the same
+  approval gate), followed by autonomous implementation, tiered verification
+  (Static -> Logic -> Runtime), and bounded self-repair (max 5 rounds/issue,
+  15 rounds/session) with impossible.md escalation and Model-to-Future-Model
+  handoff. Use for new projects, MVPs, substantial multi-file features in Web,
+  Mobile, Backend API, CLI, or Automation Scripts, or when asked to resume and
+  solve OPEN blockers in an existing impossible.md. Do NOT use for typo fixes,
+  quick Q&A, 1-2 line edits, minor formatting tweaks, or read-only reviews.
 ---
 
 # Verified Vibe Coding
@@ -62,12 +63,13 @@ A stack-agnostic, two-beat workflow that turns raw project ideas into running, t
    - Environment & operational constraints
    - Explicit exclusions (`Out of Scope`)
    - Provide a concrete `(Recommended)` default for every open choice plus a one-reply fast-forward option to accept all defaults.
+   - When the initial prompt is broad or non-technical, proactively suggest **3–5 plain-language Domain Engineering Upgrades** (quick `Default` / numbers / `Skip` selection) folded into the same turn and bind every accepted upgrade to concrete `AC-XXX` / `GATE-XX` checks in `ACCEPTANCE.md` (skip if the user already supplied a detailed technical spec or asked for a bare-bones prototype).
 4. **Draft Plan & Verification Contract:** Write a concise Implementation Plan and generate `ACCEPTANCE.md` at the project root (`Status: DRAFT`) from the template:
    - Replace every `<placeholder>` with real project values.
    - Layer 1: observable `Given–When–Then` scenarios with edge cases and linked checks.
    - Layer 2: exact stack commands for `GATE-01`..`GATE-07` (or `N/A` with a 1-line reason).
    - Layer 3: subjective `Human Check` items left strictly unchecked (adapted if non-UI).
-5. **Dual-Track Ecosystem Discovery (Same Approval Turn):** Once `Project Type`, `Project Stack`, and any `Domain / Theme` cues from the user's initial prompt are clear and `ACCEPTANCE.md` (`DRAFT`) is ready, load [ecosystem-discovery.md](./references/ecosystem-discovery.md) to run **Track A** (6 core engineering pillars under strict reputable/high-star/active criteria, max 4 new) and **Track B** (domain/theme/niche fit from the initial prompt allowing `Niche / Low-Star` skills with mandatory safety flags and inspection, max 2 new), audit existing coverage (`Covered` vs `Gap`), mark top 2–3 `(Recommended)`, and add a Token Budget note advising 2–4 picks beneath the Plan.
+5. **Dual-Track Ecosystem Discovery + Domain Attribute Breakdown (Same Approval Turn):** Once `Project Type`, `Project Stack`, and any `Domain / Theme` cues from the user's initial prompt are clear and `ACCEPTANCE.md` (`DRAFT`) is ready, load [ecosystem-discovery.md](./references/ecosystem-discovery.md) to run **Track A** (6 core engineering pillars under strict reputable/high-star/active criteria, max 4 new), perform **Domain Attribute Breakdown** (`Step 1B`: 5–8 attributes tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`), and run **Track B** (top 2–3 highest-leverage `In Scope — Gap` attributes allowing `Niche / Low-Star` skills with mandatory safety flags and inspection), placing a Compact Domain Attribute Summary above the add-on matrix (top 2–3 `(Recommended)`, Token Budget note advising 2–4 total picks) beneath the Plan.
 6. **Single Approval Gate:** Summarize the Plan, `ACCEPTANCE.md`, and the Dual-Track Project Dimension Matrix together in one message in the user's language, then **STOP ONCE** for explicit user approval (plan + optional `#` add-on selections, or skip installs). Do not write production code or install add-ons until approved.
 
 ### Beat 2 — Autonomous Build, Verify & Bounded Repair
@@ -102,9 +104,9 @@ When the user asks to solve, retry, or resume `OPEN` items in an existing `impos
 
 | File | Purpose | Loaded In |
 | --- | --- | --- |
-| [kickoff-interview.md](./references/kickoff-interview.md) | Silent repo scan, single-turn interview script, smart defaults matrix, `DRAFT` contract checklist | Beat 1 |
+| [kickoff-interview.md](./references/kickoff-interview.md) | Silent repo scan, single-turn interview script, optional Domain Engineering Upgrades, smart defaults matrix, `DRAFT` contract checklist | Beat 1 |
 | [stack-gates-catalog.md](./references/stack-gates-catalog.md) | Stack-agnostic `GATE-01`..`GATE-07` command catalog and reliable smoke-test patterns | Beat 1 (and Beat 2 if adapting gates) |
 | [ACCEPTANCE.md](./templates/ACCEPTANCE.md) | 3-layer verification contract template copied to the project root | Beat 1 |
-| [ecosystem-discovery.md](./references/ecosystem-discovery.md) | Dual-Track Ecosystem Discovery (Track A strict core engineering max 4 + Track B initial-prompt domain/theme max 2 with `Niche / Low-Star` safety inspection), token budget guardrail, workspace install rules, and Orchestrator Precedence | Beat 1 (only after stack is confirmed, before approval) |
+| [ecosystem-discovery.md](./references/ecosystem-discovery.md) | Dual-Track Ecosystem Discovery + Domain Attribute Breakdown (Track A strict core engineering max 4 + Track B top 2–3 `In Scope — Gap` domain attributes with `Niche / Low-Star` safety inspection), token budget guardrail, workspace install rules, and Orchestrator Precedence | Beat 1 (only after stack is confirmed, before approval) |
 | [autonomous-loop-protocol.md](./references/autonomous-loop-protocol.md) | `Static → Logic → Runtime` loop, dual repair caps (5/issue, 15/session), circuit breakers, Mode B resume protocol, sign-off audit, report formats | Beat 2 & Resume Mode |
 | [impossible.md](./templates/impossible.md) | Escalation, `Owner` routing, and Model-to-Future-Model Handoff template | Beat 2 (on trigger) & Resume Mode |
