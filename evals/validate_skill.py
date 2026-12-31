@@ -267,6 +267,35 @@ def check_cross_file_invariants() -> list[str]:
             ],
             ["auto-approve Beat 1"],
         ),
+        (
+            "Opt-in UI Preview Checkpoint",
+            [
+                SKILL_MD,
+                REFS_DIR / "kickoff-interview.md",
+                REFS_DIR / "autonomous-loop-protocol.md",
+                REFS_DIR / "independent-verifier.md",
+                TEMPLATES_DIR / "ACCEPTANCE.md",
+            ],
+            ["UI Preview Checkpoint"],
+        ),
+        (
+            "Quick Preview Profile & PREVIEW_READY",
+            [
+                SKILL_MD,
+                REFS_DIR / "kickoff-interview.md",
+                REFS_DIR / "autonomous-loop-protocol.md",
+                TEMPLATES_DIR / "ACCEPTANCE.md",
+            ],
+            ["Quick Preview", "PREVIEW_READY"],
+        ),
+        (
+            "Mode C Fast Iterate",
+            [
+                SKILL_MD,
+                REFS_DIR / "autonomous-loop-protocol.md",
+            ],
+            ["Fast Iterate"],
+        ),
     ]
 
     for label, paths, markers in invariant_groups:

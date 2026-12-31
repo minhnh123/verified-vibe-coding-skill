@@ -1,13 +1,13 @@
-# Verified Vibe Coding (`v1.2.0`)
+# Verified Vibe Coding (`v1.3.0`)
 
-![Version](https://img.shields.io/badge/version-v1.2.0-2563eb)
+![Version](https://img.shields.io/badge/version-v1.3.0-2563eb)
 [![Validate Skill](https://github.com/minhnh123/verified-vibe-coding-skill/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/minhnh123/verified-vibe-coding-skill/actions/workflows/validate-skill.yml)
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
 ![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f59e0b)](./LICENSE)
 
-A stack-agnostic, reusable **Antigravity Skill** that turns loose vibe coding into running, test-verified software in **two beats**: a single-turn kickoff interview that locks a 3-layer `ACCEPTANCE.md` contract (plus optional Dual-Track Skill/Plugin suggestions), followed by autonomous implementation, tiered verification (`Static → Logic → Runtime`), bounded self-repair, and clean **Model-to-Future-Model** escalation via `impossible.md`.
+A stack-agnostic, reusable **Antigravity Skill** that turns loose vibe coding into running, test-verified software in **two beats**: a single-turn kickoff interview (with auto-detected `Plain` vs. `Technical` phrasing and a **30-Second Plain Summary**) that locks a 3-layer `ACCEPTANCE.md` contract (`Verified` or `Quick Preview`, plus opt-in `UI Preview Checkpoint` and opt-in/theme-triggered Discovery), followed by autonomous implementation, tiered verification (`Static → Logic → Runtime`), bounded self-repair, **Mode C Fast Iterate** for follow-up tweaks, and clean **Model-to-Future-Model** escalation via `impossible.md`.
 
 ---
 
@@ -27,26 +27,27 @@ Unstructured AI coding loops often drift out of scope, skip tests, weaken assert
 ### 1. Two-Beat Lifecycle
 - **Beat 1 — Kickoff, Contract & Single Approval:**
   1. Silently scans the workspace (`Greenfield` vs. `Brownfield`) to detect existing manifests, scripts, tests, and governance files (`AGENTS.md`, `CLAUDE.md`, `CONSTITUTION.md`). For Brownfield repos, builds a **4-line Brownfield Context Map** so edits match existing architecture and conventions.
-  2. Runs **one compact interview** covering Stack & Runtime, MVP Scope (`In Scope` — offering 2 crisp scope tiers when extremely broad), Environment Constraints, and Explicit Exclusions (`Out of Scope`) — with `(Recommended)` defaults and a one-reply fast-forward option. When the initial prompt is broad or non-technical, it also folds in **3–5 plain-language Domain Engineering Upgrades** (quick `Default` / numbers / `Skip` selection; skipped if already specified) and binds every accepted upgrade directly into verifiable `AC-XXX` / `GATE-XX` requirements in `ACCEPTANCE.md`.
+  2. Runs **one compact interview** (auto-selecting `Plain` everyday phrasing for broad/non-technical prompts vs. `Technical` phrasing for Brownfield/detailed specs — never asking users to self-rate skill) covering Stack & Runtime, MVP Scope (`In Scope` — offering 2 crisp scope tiers when extremely broad), Environment Constraints, Explicit Exclusions (`Out of Scope`), and optional toggles (`Verification Profile`: `Verified` `(Recommended)` vs. `Quick Preview`; opt-in `UI Preview Checkpoint` for UI projects, **disabled by default**) — with `(Recommended)` defaults and a one-reply fast-forward option. When the initial prompt is broad or non-technical, it also folds in **3–5 plain-language Domain Engineering Upgrades** (quick `Default` / numbers / `Skip` selection; skipped if already specified) and binds every accepted upgrade directly into verifiable `AC-XXX` / `GATE-XX` requirements in `ACCEPTANCE.md`.
   3. Drafts a concise Implementation Plan, initializes **Disk-Backed Execution State** in `ACCEPTANCE.md` (`Status: DRAFT`), and runs a **Cross-Artifact Traceability Check** ensuring 100% alignment across Plan, `AC-XXX`, `GATE-XX`, and repo rules.
-  4. Runs **Dual-Track Ecosystem Discovery** and appends a compact recommendation matrix directly beneath the Plan.
-  5. **Stops once** for explicit user approval before writing production code or installing add-ons.
+  4. **Opt-In / Conditional Discovery:** Skips **Dual-Track Ecosystem Discovery** by default to keep Beat 1 lean (showing a 1-line opt-in hint). Runs Discovery only when the user explicitly requests add-ons OR the prompt carries a distinct aesthetic theme / specialized niche domain cue (compact top-3 bullets in `Plain` style; full 7-column matrix in `Technical` style).
+  5. Opens with a **30-Second Plain Summary** (what you will see & do, what is intentionally NOT in v1, run settings) and **stops once** for explicit user approval before writing production code or installing add-ons.
 - **Beat 2 — Autonomous Build, Verify & Bounded Repair:**
   1. Transitions `ACCEPTANCE.md` from `DRAFT` → `APPROVED` → `IN_PROGRESS` and records the baseline Git checkpoint when `.git` is present.
-  2. Installs approved workspace-scoped add-on skills (after safety inspection), implements vertically under **Executor Deviation Rules** (Rules 1–3 inline; **Rule 4 architectural deviations pause for approval**), and pairs every `MUST` scenario with automated tests.
-  3. Persists active milestone, clean Git checkpoint, and round counters directly in `ACCEPTANCE.md` (**Disk-Backed State**) so Beat 2 resumes cleanly after context compaction or interruption.
-  4. Runs Layer 2 gates strictly in order: **`Static → Logic → Runtime`** (**Browser-First `GATE-07`** for Web UIs asserting 0 `console.error`/`pageerror`), enforces an **Anti-Rationalization Table**, and runs the **Vibe Security Baseline** audit before sign-off.
+  2. Installs approved workspace-scoped add-on skills (after safety inspection), implements vertically under **Executor Deviation Rules** (Rules 1–3 inline; **Rule 4 architectural deviations pause for approval**), and pairs every `MUST` scenario with automated tests. When **`UI Preview Checkpoint`** is opted in (UI projects only), pauses once after Milestone 1's runnable UI shell + temporary mock data renders cleanly in the browser for visual/flow feedback, then strips 100% of preview mocks before `Verified` sign-off.
+  3. Persists active milestone, clean Git checkpoint, and round counters directly in `ACCEPTANCE.md` (**Disk-Backed State**) so Beat 2 survives context compaction or interruption.
+  4. Runs Layer 2 gates strictly in order: **`Static → Logic → Runtime`** (**Browser-First `GATE-07`** for Web UIs asserting 0 `console.error`/`pageerror`), enforces an **Anti-Rationalization Table**, and runs the **Vibe Security Baseline** audit before sign-off. Under approved **`Quick Preview`** profile, runs `GATE-01`..`03` + Browser-First `GATE-07` + Secrets Hygiene only and finishes as **`PREVIEW_READY`** (never `PASSED`, upgradeable to `Verified` in one reply).
   5. Self-repairs with distinct root-cause hypotheses under dual hard caps (**5 rounds/issue**, **15 rounds/session**) with clean Git-assisted rollback on failed experiments.
-  6. Runs a **Fresh-Context Independent Two-Stage Verifier** (read-only subagent: **Stage 1** Spec Compliance & Anti-Cheat → **Stage 2** Code Quality & Vibe Security Baseline; honest `Self-Audit` fallback when subagents are unavailable) before marking `PASSED`.
-  7. Finishes with an evidence-backed **`PASSED`** report (including `Verification Mode` and unchecked Layer 3 `Human Check` items) or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
+  6. Runs a **Fresh-Context Independent Two-Stage Verifier** (read-only subagent: **Stage 1** Spec Compliance, Anti-Cheat & preview mock cleanup → **Stage 2** Code Quality & Vibe Security Baseline; honest `Self-Audit` fallback when subagents are unavailable) before marking `PASSED` (skipped in `Quick Preview`).
+  7. Finishes with an evidence-backed **`PASSED`** report (including `Verification Mode` and unchecked Layer 3 `Human Check` items), a **`PREVIEW_READY`** report (`Quick Preview` with skipped checks + upgrade prompt), or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
+- **Mode C — Fast Iterate (Follow-Up Changes):** On repos with a completed `ACCEPTANCE.md` (`PASSED` or `PREVIEW_READY`), skips Beat 1 interview and Discovery, updates delta `AC-XXX` rows, pauses only on Rule 4 or Guardrails, re-verifies affected tiers freshly, and handles 1-reply upgrades from `PREVIEW_READY` to `Verified`.
 
 ### 2. Three-Layer Verification Contract (`ACCEPTANCE.md`)
 - **Layer 1 — Behavioral Scenarios (`Given–When–Then`):** Observable user flows (`AC-001`, `AC-002`, ...) with `MUST`/`SHOULD` priority, edge cases, and linked checks.
 - **Layer 2 — Automated Verification Gates (`GATE-01`..`GATE-07`):** Stack-adapted commands run in tier order (`Static`: install/build/typecheck/lint → `Logic`: unit/integration/E2E → `Runtime`: self-contained smoke test). Unused gates require explicit `N/A` rationale.
 - **Layer 3 — Human Check (Subjective Review):** Visual polish, UX feel, copy tone, and domain nuances. The agent **never auto-checks** Layer 3 items; they stay reserved for human review.
 
-### 3. Dual-Track Ecosystem Discovery (Built Into Beat 1)
-Automatically surfaces high-value add-ons inside the same Beat 1 approval message — no extra interview turn:
+### 3. Dual-Track Ecosystem Discovery (Opt-In / Conditional in Beat 1)
+Skipped by default to keep Beat 1 lean; triggered only when the user asks for add-ons OR the prompt specifies a distinct aesthetic theme or specialized niche domain cue (`Plain` style shows compact top-3 bullets; `Technical` style shows the 7-column matrix) — no extra interview turn:
 - **Track A — Core Engineering (`Project Type` + `Project Stack`):** Evaluates 6 pillars (`UI / UX & Accessibility`, `Security`, `Performance & Optimization`, `Code Quality & Architecture`, `Workflow & Testing`, `Token & Context Efficiency`), audits existing tools as `Covered` vs. `Gap` (including `verified-vibe-coding` itself), and proposes only **Reputable**, **High-Adoption**, **Actively Maintained** (6–12 months) candidates — **max 4 new**.
 - **Track B — Domain / Theme / Niche Fit (Initial Prompt + Domain Attribute Breakdown):** Decomposes the project category into **5–8 core domain attributes** (`Step 1B`: tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`), shows a **Compact Domain Attribute Summary** above the matrix with direct attribute-to-add-on traceability, and targets only the top **2–3 highest-leverage `In Scope — Gap` attributes** alongside initial-prompt themes. Permits low-star skills only with **3 mandatory guardrails**:
   1. Explicit `Niche / Low-Star` label with real star count and update date.
@@ -79,7 +80,7 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 Unlike prompt-only skill packs, `verified-vibe-coding` ships with a **two-tier evaluation suite** in [evals/](./evals/README.md) enforced automatically by GitHub Actions:
 
 - **Static CI Validator (`python evals/validate_skill.py`):** Stdlib-only Python check enforcing trigger-only frontmatter budget, Progressive Disclosure completeness, zero broken relative links, zero duplicate headings, cross-file invariant sync (`5/15`, `Rule 4`, `Vibe Security Baseline`, `Live Execution State`, `Independent` Verifier, `auto-approve Beat 1`), and eval scenario schemas.
-- **6 Reproducible Behavioral Scenarios (`evals/scenarios/`):** Isolated sandbox tests covering non-activation, Brownfield `AGENTS.md` + Beat 1 Gate, broad-prompt Domain Upgrades + Dual-Track Discovery, Rule 4 architectural checkpoints, Browser-First `GATE-07` + security + Independent Verifier, and cross-session resume + anti-rationalization.
+- **7 Reproducible Behavioral Scenarios (`evals/scenarios/`):** Isolated sandbox tests covering non-activation, Brownfield `AGENTS.md` + Beat 1 Gate, broad-prompt Domain Upgrades + opt-in Dual-Track Discovery, Rule 4 architectural checkpoints, Browser-First `GATE-07` + security + Independent Verifier, cross-session resume + anti-rationalization, and auto `Plain` style + opt-in `UI Preview Checkpoint` + `Quick Preview` → `Verified` + `Mode C` Fast Iterate.
 
 ---
 
@@ -103,7 +104,8 @@ Unlike prompt-only skill packs, `verified-vibe-coding` ships with a **two-tier e
 │       ├── 03-broad-prompt-upgrades-and-discovery.md
 │       ├── 04-rule4-architectural-deviation-and-escalation.md
 │       ├── 05-browser-first-security-and-verifier.md
-│       └── 06-disk-state-resume-rollback-and-anti-rationalization.md
+│       ├── 06-disk-state-resume-rollback-and-anti-rationalization.md
+│       └── 07-vibe-plain-ui-preview-and-fast-iterate.md
 ├── assets/
 │   └── showcase/
 │       ├── hyperdrive-drift-title-screen.png               # Hyperdrive Drift — 3D synthwave title & launch screen
@@ -270,6 +272,12 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.3.0`:**
+  - **Adaptive Communication & 30-Second Plain Summary:** Beat 1 auto-detects `Plain` (everyday phrasing for vague/non-technical prompts) vs. `Technical` (Brownfield/detailed specs) without asking users to self-rate skill, and opens approval messages with a concise 30-second plain summary (what you will see & do, what is NOT in v1, run settings).
+  - **Opt-In / Theme-Triggered Ecosystem Discovery:** Beat 1 skips Dual-Track Discovery by default (showing a 1-line opt-in hint) unless the user requests add-ons or the prompt specifies a distinct aesthetic theme/niche domain; `Plain` style renders compact top-3 bullets with all safety flags preserved.
+  - **Opt-In `UI Preview Checkpoint` (UI Projects Only):** Disabled by default; when explicitly chosen in Beat 1, Milestone 1 renders a runnable UI shell with temporary preview mock data in the browser and pauses once for visual/flow feedback — with Stage 1 Verifier ensuring 100% mock cleanup before `Verified` `PASSED`.
+  - **`Quick Preview` Profile (`PREVIEW_READY`) & `Mode C — Fast Iterate`:** Adds an optional fast prototype profile (`GATE-01`..`03`, Browser-First `GATE-07`, Secrets Hygiene; never reports `PASSED`; 1-reply upgrade to `Verified`) and a delta iteration mode for follow-up tweaks on completed `ACCEPTANCE.md` contracts.
+  - **Eval & Validator Expansion:** Added 3 new cross-file invariants in `evals/validate_skill.py`, updated Scenario `03` for opt-in Discovery, and added Scenario `07` (`07-vibe-plain-ui-preview-and-fast-iterate.md`).
 - **Release `v1.2.0`:**
   - **Fresh-Context Independent Two-Stage Verifier:** Added [independent-verifier.md](./.agents/skills/verified-vibe-coding/references/independent-verifier.md) loaded only at Final Sign-Off — spawns a read-only subagent with only `ACCEPTANCE.md`, changed files/diff, and fresh Layer 2 summary (**Stage 1** Spec Compliance & Anti-Cheat → **Stage 2** Code Quality & Vibe Security Baseline; max 2 passes inside `5/15` caps; explicit `Verification Mode` with honest `Self-Audit` fallback when subagents are unavailable).
   - **Two-Tier Evaluation Suite (`evals/`):** Added stdlib-only [validate_skill.py](./evals/validate_skill.py) (6 structural & cross-file invariant checks) and 6 reproducible cross-agent behavioral scenarios in [evals/scenarios/](./evals/README.md).

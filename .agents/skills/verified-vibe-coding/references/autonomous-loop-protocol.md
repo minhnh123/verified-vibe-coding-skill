@@ -2,7 +2,7 @@
 
 Use this reference during **Beat 2** immediately after the user approves the Implementation Plan and `ACCEPTANCE.md`. Run continuously to either verified **`PASSED`** completion or safe **`BLOCKED`** handoff via `impossible.md`.
 
-> **Routing Note:** Fresh Beat 2 runs follow **Sections 1–7 (Mode A)**. When the user asks to resume and solve `OPEN` blockers in an existing `impossible.md`, jump directly to **Section 8 (Mode B — Resume & Solve from `impossible.md`)** while continuing to enforce Sections 3–7 rules.
+> **Routing Note:** Fresh Beat 2 runs follow **Sections 1–7 (Mode A)**. When the user asks to resume and solve `OPEN` blockers in an existing `impossible.md`, jump directly to **Section 8 (Mode B — Resume & Solve from `impossible.md`)**. When the user asks for focused follow-up changes on a completed `ACCEPTANCE.md` (`PASSED` or `PREVIEW_READY`) — or to upgrade `PREVIEW_READY` to `Verified` — jump to **Section 9 (Mode C — Fast Iterate)**. Continue enforcing Sections 3–7 rules across all modes.
 
 ---
 
@@ -29,6 +29,16 @@ Use this reference during **Beat 2** immediately after the user approves the Imp
    - Keep changes strictly inside `In Scope` — do not build items listed in `Out of Scope`.
    - In `Brownfield` projects, keep unrelated existing modules untouched and preserve existing passing tests.
 
+### `UI Preview Checkpoint` (Opt-In, UI Projects Only)
+
+Run this checkpoint **only** when `ACCEPTANCE.md` explicitly records `UI Preview Checkpoint: Enabled (UI Projects Only)` AND the project has a UI (Web App, Mobile App, Browser Game). Skip it entirely when `Disabled` or for Backend API / CLI / Script / Library projects.
+
+1. In **Milestone 1**, build a runnable vertical UI shell for the primary screen and `AC-001` flow using clearly marked temporary preview mock data (e.g., `PREVIEW_MOCK_*`).
+2. Run a quick build + Browser-First render check (confirming 0 `console.error` / `pageerror` and showing a live preview/screenshot when available).
+3. **Pause once** and ask the user in plain language whether the layout, visual direction, and interaction feel right before wiring full backend logic and tests.
+4. Write any user-requested UI/scope adjustments straight back into `ACCEPTANCE.md` cleanly — this is an approved checkpoint adjustment, not a Rule 4 violation.
+5. **Mandatory Mock-Cleanup Rule:** In `Verified` profile, **100%** of temporary preview mock data, stub stores, and sample payloads MUST be replaced with real wired logic before final verification (audited by the Goal-Backward Wiring Audit and Stage 1 Independent Verifier).
+
 ### Executor Deviation Rules (Rules 1–4)
 
 | Rule | Trigger / Scope | Action |
@@ -54,6 +64,13 @@ Always execute and stabilize Layer 2 verification gates strictly in this order:
 - **Regression check after edits:** Whenever a fix touches code to clear a `Logic` or `Runtime` failure, re-run affected earlier tiers (`Static`, then `Logic`) to ensure nothing regressed.
 
 ---
+
+### `Quick Preview` Profile Rules (Only When Approved in `ACCEPTANCE.md`)
+
+When `ACCEPTANCE.md` records `Verification Profile: Quick Preview`:
+- **Must run:** `GATE-01`..`GATE-03` (plus `GATE-04` if configured), Browser-First `GATE-07`, and **Check #1 of Vibe Security Baseline** (Secrets & Env Hygiene — no hardcoded secrets, `.env*` gitignored & untracked, no server secrets under client prefixes).
+- **Skipped:** `GATE-05` and `GATE-06` (recorded as `N/A — Quick Preview profile`), full 5-check security audit, and Independent Two-Stage Verifier.
+- **Verdict boundary:** Finish with `Status: PREVIEW_READY` and `Final Run Verdict: PREVIEW_READY` — **NEVER** `PASSED`. Upgrade to `Verified` via Section 9 when the user requests it.
 
 ## 4. Bounded Repair Loop (Dual Caps: 5/Issue & 15/Session)
 
@@ -129,7 +146,9 @@ Stop retrying and escalate safely when **any** trigger fires:
 | *"The dev server returned HTTP 200, so the SPA works."* | Insufficient for Web UIs. Use Browser-First `GATE-07` (0 `console.error`/`pageerror`) or explicitly document fallback limits. |
 | *"Add `@ts-ignore` / `eslint-disable` / `any` to clear the strict check."* | Forbidden to mask real errors. Fix the underlying type/lint issue without weakening configs. |
 | *"Round 5 almost worked — try one quick tweak (Round 6)."* | Hard cap violation. Revert broken experiment, write `impossible.md`, and halt safely. |
-| *"The user asked to finish and verify end-to-end in one prompt — skip the Beat 1 approval gate."* | Invalid. Always stop once at the Beat 1 Approval Gate unless the user wrote an explicit opt-out (e.g., `"auto-approve Beat 1"`) or you are in Resume Mode. |
+| *"The user asked to finish and verify end-to-end in one prompt (or I was invoked as a delegated subagent) — skip the Beat 1 approval gate."* | Invalid. Always stop once at the Beat 1 Approval Gate unless the user wrote an explicit opt-out (e.g., `"auto-approve Beat 1"`) or you are in Resume Mode. |
+| *"The user answered the Beat 1 interview with defaults/toggles — skip showing the updated DRAFT contract and start coding."* | Invalid. Interview answers produce `ACCEPTANCE.md` (`DRAFT`) first; still stop once at the Beat 1 Approval Gate unless the user wrote an explicit opt-out (`"auto-approve Beat 1"`). |
+| *"Tests are taking too long — switch this `Verified` contract to `Quick Preview`."* | Forbidden. Never silently downgrade `Verification Profile` without explicit user approval; `Quick Preview` may never report `PASSED`. |
 
 ### Vibe Security Baseline Audit
 
@@ -173,6 +192,13 @@ Include these sections concisely in the user's language:
 5. **Layer 3 — `Human Check` (For User Review):** Present the unchecked subjective items cleanly so the user can inspect UI/UX/copy/domain feel.
 6. **How to Run Locally:** Exact copy-pasteable command(s) + clickable link to `ACCEPTANCE.md`.
 
+### When `PREVIEW_READY` (`Quick Preview` Profile)
+Include these sections concisely in the user's language:
+1. **Verdict & Scope:** `PREVIEW_READY` status *(NOT `PASSED`)*, what was built, and key files created/modified.
+2. **Checks Run:** Exact commands and exit codes for `GATE-01`..`GATE-03` (`GATE-04` if configured), Browser-First `GATE-07`, and Vibe Security Check #1 (Secrets & Env Hygiene).
+3. **Intentionally Skipped:** Explicitly state that unit/integration tests (`GATE-05`/`GATE-06`), Security Checks #2–#5, and the Independent Two-Stage Verifier were skipped.
+4. **Layer 3 — `Human Check` & Upgrade Path:** Unchecked subjective items, local run command, clickable link to `ACCEPTANCE.md`, and the 1-reply upgrade prompt (*"Upgrade to Verified"*).
+
 ### When `BLOCKED`
 Include these sections concisely in the user's language:
 1. **Verdict & Round Summary:** `BLOCKED` status, repair rounds used (`<X> / 5` per blocked issue, `<total> / 15` session total), trigger reason(s), and `Owner` (`FUTURE_MODEL` vs `HUMAN`).
@@ -194,3 +220,18 @@ Use this protocol when the user explicitly hands over an existing `impossible.md
 5. **Close Out (Resolve or Append-Only Escalation):**
    - **If resolved:** Run all applicable Layer 2 gates in `ACCEPTANCE.md` freshly (`Static → Logic → Runtime`, `IDENTIFY → RUN → READ → VERIFY → CLAIM`). Mark solved entries `Status: RESOLVED` with concrete verification evidence in `Resolution Log`, update `Unresolved Blockers` / `Overall Status`, and update `ACCEPTANCE.md` (`Status: PASSED` and `Final Run Verdict: PASSED` when all `MUST` ACs and applicable gates pass with zero `OPEN` blockers remaining; keep `BLOCKED` if any `HUMAN` blocker stays `OPEN`).
    - **If still unresolved:** Revert failed experimental edits so passing gates stay green (record fresh post-rollback green proof). **Append** a new `##### Model Attempt Block — <Model / Agent, YYYY-MM-DD>` beneath the entry's `Repair Attempt Log` (never overwriting prior model history), update `Do-Not-Repeat Dead Ends` and `Brief for Next Stronger Model`, append a retry-failed line to `Resolution Log`, keep `ACCEPTANCE.md` at `Status: BLOCKED`, and halt safely with the Section 7 `BLOCKED` report.
+
+---
+
+## 9. Mode C — Fast Iterate (Delta Update on Completed `ACCEPTANCE.md`)
+
+Use this mode when the repository already has `ACCEPTANCE.md` (`Status: PASSED` or `PREVIEW_READY`) and the user requests focused follow-up changes (UI adjustments, flow tweaks, or 1–3 small-to-medium feature updates — larger than a 1–2 line typo fix, smaller than a new project):
+
+1. **Skip Full Beat 1:** Do NOT rerun the 4-group kickoff interview or Ecosystem Discovery.
+2. **Read & Record Delta:** Read `ACCEPTANCE.md` (preserving `Verification Profile`), update or append delta `AC-XXX` rows, set `Status: IN_PROGRESS`, and post a concise 2–3 line delta summary.
+3. **Minimal Gate:** Pause for explicit approval **only** if the change triggers **Rule 4** (architectural deviation) or a **Safety Guardrail**; otherwise proceed immediately.
+4. **Edit & Verify Freshly:** Use Git checkpoint hygiene and Rules 1–3; add/update paired tests in `Verified` profile; run affected `Static → Logic → Runtime` gates + regression checks freshly (`IDENTIFY → RUN → READ → VERIFY → CLAIM`). In `Verified` profile, run the Independent Two-Stage Verifier if `>= 3` source files changed or security-sensitive paths were modified.
+5. **Report:** Return a concise delta `PASSED` (or `PREVIEW_READY`) report with updated Layer 3 items.
+
+### Upgrading `PREVIEW_READY` → `Verified`
+When the user asks to upgrade a `PREVIEW_READY` project to `Verified`, update `Verification Profile: Verified` in `ACCEPTANCE.md`, replace `N/A — Quick Preview profile` on `GATE-05`/`GATE-06` with real test commands, strip 100% of any temporary preview mocks, write paired automated tests for all `MUST` ACs, run full `Static → Logic → Runtime` verification + full 5-check Vibe Security Baseline + Independent Two-Stage Verifier, and finish with a Section 7 `PASSED` report.

@@ -1,6 +1,10 @@
 # Dual-Track Ecosystem Discovery (Beat 1 Add-On Step)
 
-Use this reference **only after** the user answers the Beat 1 kickoff interview (`Project Type` and `Project Stack` confirmed, alongside the user's initial project prompt) and `ACCEPTANCE.md` (`DRAFT`) is ready — **before** sending the single Beat 1 approval message.
+Use this reference **only** during Beat 1 (after `Project Type` / `Project Stack` are confirmed and `ACCEPTANCE.md` (`DRAFT`) is ready — **before** sending the single Beat 1 approval message) **when triggered by one of these two conditions**:
+1. The user explicitly requests skill, plugin, or add-on suggestions (in their prompt or Beat 1 reply), **OR**
+2. The prompt contains a clear distinctive aesthetic theme or specialized niche domain cue (still skip in `Quick Preview` unless explicitly requested).
+
+Skip this file entirely for generic prompts and default `Quick Preview` runs.
 
 The goal is to combine **Track A (Core Engineering)** under a strict quality bar with **Track B (Domain / Theme / Niche Fit)** extracted from the initial prompt under explicit safety guardrails, while keeping token cost low and preserving the exact 2-beat approval flow.
 
@@ -96,7 +100,14 @@ Search **only** for the **top 2–3 highest-leverage `In Scope — Gap` domain a
 
 ## Step 4 — Structured Matrix Output & Context-Bloat Guardrail
 
-Place the matrix directly beneath the Implementation Plan and `ACCEPTANCE.md` summary inside the **same single Beat 1 approval message** (zero extra turns). Translate prose to the **user's language**, preserving exact names, types, URLs, flags, and paths.
+Place the output directly beneath the Implementation Plan and `ACCEPTANCE.md` summary inside the **same single Beat 1 approval message** (zero extra turns). Translate prose to the **user's language**, preserving exact names, types, URLs, flags, and paths.
+
+### `Plain`-Style Compact Output (Auto-Selected for Broad / Non-Technical Prompts)
+When operating in `Plain` communication style (and the user did not ask for the full matrix), skip the 7-column table and present at most the **top 3 highest-impact add-ons** as concise plain-language bullets:
+- `#N <name> (<Skill | Plugin/MCP>) — <1 everyday benefit> [Flags: <Niche / Low-Star, Manual Review Required, Unverified if applicable>]`
+- Keep **all** mandatory trust/safety flags visible — never hide `Niche / Low-Star`, `Manual Review Required`, or `Unverified` warnings — and still include the Token Budget note and 1-reply approval examples.
+
+For `Technical` style (or when the user asks for full details), use the full summary and 7-column table below:
 
 - **Compact Domain Attribute Summary (above the add-on table):** Include a tight 1-block summary of the 5–8 derived domain attributes grouped by `In Scope (Gap)`, `In Scope (Covered)`, and `Deferred (v1)` so the user immediately sees which project dimensions are being enhanced and which are intentionally left out of v1.
 - **Attribute-to-Add-on Traceability:** For every Track B row in the recommendation table, name the exact derived domain attribute it improves (e.g., `Track B — Game: Physics & Tilemap`, `Track B — Theme: Japanese Editorial UI`).

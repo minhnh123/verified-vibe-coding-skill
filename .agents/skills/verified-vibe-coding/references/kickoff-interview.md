@@ -72,11 +72,24 @@ When the user's initial request is broad, high-level, or non-technical (e.g., "b
   - Every concept the user accepts **MUST** be translated into at least one concrete, verifiable `Given–When–Then` requirement (and corresponding automated test/gate) in `ACCEPTANCE.md` — never treat accepted upgrades as informal prose.
   - Pass accepted upgrades into `ecosystem-discovery.md` (`Domain Attribute Breakdown`) so they inform `In Scope` dimensions without duplicating add-on suggestions.
 
+### Adaptive Communication Style (Auto-Detected, Zero Extra Questions)
+
+Detect tone automatically from the opening prompt and workspace scan — **never** ask users to self-rate their technical skill level:
+- **`Plain` style:** Auto-select when the prompt is vague, broad, or non-technical (no explicit stack, API, or schema specs). Phrase questions in everyday user-language terms and keep infrastructure choices behind simple `(Recommended)` defaults.
+- **`Technical` style:** Auto-select for `Brownfield` repos or prompts specifying concrete stack, API, or schema requirements. Use concise engineering terminology.
+
+### Optional Execution Toggles (Folded Into Beat 1)
+
+Offer these compact choices inside the same single Beat 1 turn (zero extra rounds):
+- **`Verification Profile`:** `Verified (Recommended)` vs **`Quick Preview`** (faster, lower-token prototype run: keeps `GATE-01`..`GATE-03`, Browser-First `GATE-07`, and Secrets & Env Hygiene; marks `GATE-05`/`GATE-06` as `N/A — Quick Preview profile` and skips Independent Verifier; ends as `PREVIEW_READY`, upgradeable to `Verified` in one reply).
+- **`UI Preview Checkpoint` *(UI projects only — Web, Mobile, Browser Game; omit for Backend API / CLI / Script / Library)*:** **Disabled by default.** Offer it as an optional toggle and enable it **only** if the user explicitly opts in during Beat 1.
+
 ### Interaction Rules
 
 - **Recommend a default for every open question:** Prefix the best simple, locally verifiable option with `(Recommended)`.
 - **One-reply fast-forward:** End the message with a clear shortcut (translated into the user's language), e.g., inviting the user to reply *"OK, use all recommended defaults"* or override only the numbered items they want changed.
 - **Avoid multi-turn fatigue:** Do NOT drip-feed questions across multiple rounds. Only ask a brief follow-up if the user's answer introduces a direct `SPEC_CONFLICT` or omits a hard blocker required to write Layer 2 commands.
+- **Wait before drafting (no Turn 1 merge):** Stop after delivering the Step 1 interview message and wait for the user's reply. Do **NOT** pre-create `ACCEPTANCE.md` (`DRAFT`) or merge Step 1 with the Step 2/3 Approval Gate before the user answers.
 
 ---
 
@@ -99,11 +112,11 @@ Prefer minimal, zero-paid-API, locally verifiable stacks when the user has no pr
 
 ## Step 2 — Authoring the Plan & `ACCEPTANCE.md` (`DRAFT`)
 
-After the user responds to the interview, produce both artifacts in English:
+After the user responds to the interview, produce both artifacts in English *(Step 1 answers — including `Verification Profile`, `UI Preview Checkpoint`, scope, and upgrade choices — feed `DRAFT` authoring and are NOT Beat 2 execution approval)*:
 
 1. **Concise Implementation Plan** (architecture/file layout, ordered milestones, key risks/assumptions).
 2. **`ACCEPTANCE.md` at the project root** (copied from [ACCEPTANCE.md template](../templates/ACCEPTANCE.md), `Status: DRAFT`):
-   - Fill every header field (`Project`, `Mode`, `User Language`, `Stack`, `Last Updated`). Keep `Max Repair Rounds per Issue: 5` and `Max Repair Rounds per Session: 15`.
+   - Fill every header field (`Project`, `Mode`, `Verification Profile`, `UI Preview Checkpoint`, `User Language`, `Stack`, `Last Updated`). Record `Verification Profile: Verified` unless the user chose `Quick Preview`. Record `UI Preview Checkpoint: Enabled (UI Projects Only)` **only** if the user explicitly opted in during Beat 1; otherwise record `Disabled`. Keep `Max Repair Rounds per Issue: 5` and `Max Repair Rounds per Session: 15`.
    - Write `0. Scope & Constraints`, including `Governance / Rules Detected` (`AGENTS.md`, `CLAUDE.md`, `CONSTITUTION.md`, or `None`), plus `Baseline Status` and the 4-line `Brownfield Context Map` for Brownfield repos.
    - Initialize `Live Execution State (Disk-Backed)` (`Active Milestone / Tier: Not Started`, `Session Repair Rounds Used: 0 / 15`, `Last Clean Git Checkpoint`, `Per-Issue Round Counters`).
    - Author **Layer 1 (`Given–When–Then`)**:
@@ -118,6 +131,7 @@ After the user responds to the interview, produce both artifacts in English:
    - Author **Layer 2 (`GATE-01`..`GATE-07`)** using [stack-gates-catalog.md](./stack-gates-catalog.md):
      - Replace every `<placeholder>` with an exact runnable command.
      - Mark unused gates explicitly as `N/A` with a 1-line technical rationale.
+     - When `Verification Profile` is `Quick Preview`, mark `GATE-05` and `GATE-06` explicitly as `N/A — Quick Preview profile` while keeping `GATE-01`..`GATE-03` (and `GATE-04` if configured) plus `GATE-07` active.
      - For Brownfield projects, include existing test/lint/build suites so regressions are caught.
    - Adapt **Layer 3 (`Human Check`)** without auto-checking any box:
      - Keep visual/UX items for Web/Mobile.
@@ -125,9 +139,15 @@ After the user responds to the interview, produce both artifacts in English:
 
 ---
 
-## Step 3 — Dual-Track Ecosystem Discovery & Domain Attribute Breakdown (Optional Add-Ons)
+## Step 3 — Dual-Track Ecosystem Discovery & Domain Attribute Breakdown (Opt-In / Conditional)
 
-After `Project Type`, `Project Stack`, and any `Domain / Theme` cues from the user's initial prompt are clear and `ACCEPTANCE.md` (`DRAFT`) is drafted, load [ecosystem-discovery.md](./ecosystem-discovery.md) and execute `Project Type + Stack → Domain Attribute Breakdown → Dual-Track Add-on Matrix` before sending the Beat 1 approval message:
+**Default: SKIP** to keep Beat 1 lean, fast, and uncluttered. Load [ecosystem-discovery.md](./ecosystem-discovery.md) and execute `Project Type + Stack → Domain Attribute Breakdown → Dual-Track Add-on Matrix` **only** when:
+- **(a)** the user explicitly asks for skill, plugin, or add-on suggestions in their prompt or Beat 1 reply, **OR**
+- **(b)** the prompt specifies a distinct aesthetic theme or specialized niche domain cue *(still skip in `Quick Preview` unless explicitly requested)*.
+
+If neither condition holds, skip Step 3 and append a single optional opt-in line to the Beat 1 approval message (translated into the user's language, e.g., inviting `"suggest add-ons"` / `"gợi ý thêm add-on"`).
+
+When triggered, execute:
 
 1. **Derive Track A & Initial Track B Cues:** Select applicable pillars for **Track A** (`Project Type + Stack` → 6 core engineering dimensions, skipping `UI / UX & Accessibility` for non-UI projects) and extract explicit **Track B** domain/theme signals from the user's initial prompt and Beat 1 replies (`None` if absent).
 2. **Domain Attribute Breakdown (`Step 1B`):** Decompose the specific product category into **5–8 core domain attributes** tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`. Only the **top 2–3 highest-leverage `In Scope — Gap` attributes** advance to Track B lookup; never search for `Out of Scope (v1)` items.
@@ -143,8 +163,14 @@ Before presenting Beat 1 output to the user, verify:
 - [ ] Every row in Layer 2 has an exact command or `N/A` + reason.
 - [ ] **Cross-Artifact Traceability Check:** 100% of `MUST` `AC-XXX` scenarios and accepted `Domain Engineering Upgrades` appear in both the Implementation Plan and Layer 1/Layer 2 (`Linked Check`), with zero conflicts against `Out of Scope` or detected `AGENTS.md`/`CLAUDE.md`/`CONSTITUTION.md` rules.
 - [ ] `Out of Scope` exclusions and Safety Guardrails are clearly recorded.
-- [ ] `Project Type + Stack → Domain Attribute Breakdown → Dual-Track Add-on Matrix` completed (5–8 attributes tagged; Compact Domain Attribute Summary shown above table; Track A strict max 4 + Track B top 2–3 `In Scope — Gap` attributes with traceability & `Niche / Low-Star` flags; Token Budget note included; zero fabrication and zero unauthorized installs).
+- [ ] `Project Type + Stack → Domain Attribute Breakdown → Dual-Track Add-on Matrix` either executed cleanly (when opt-in/theme-triggered: 5–8 attributes tagged, Compact Domain Attribute Summary shown above table or compact `Plain` bullets, Track A strict max 4 + Track B top 2–3 `In Scope — Gap` with traceability & `Niche / Low-Star` flags, Token Budget note, zero fabrication, zero unauthorized installs) **OR** intentionally skipped with a 1-line opt-in hint.
+- [ ] `Verification Profile` (`Verified` or `Quick Preview`) and `UI Preview Checkpoint` (`Disabled` unless explicitly chosen) are recorded in `ACCEPTANCE.md`.
 - [ ] All Layer 3 checkboxes are unchecked (`[ ]`).
 - [ ] `Status` is `DRAFT` (do NOT start writing production code yet).
 
-Present a concise summary of the Plan, `ACCEPTANCE.md`, and the Dual-Track Project Dimension Matrix (if applicable) in the **user's language**, offer a 1-reply approval format (e.g., approve plan + install `#1, #2`, or approve plan and skip installs), then **STOP ONCE** and wait for explicit approval before entering Beat 2. Even if the opening prompt asks to *"complete and verify end-to-end before handing over"*, still stop once at this Beat 1 gate unless the user explicitly writes an opt-out phrase (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`).
+Open the Beat 1 approval message (in the **user's language**) with a **30-Second Plain Summary** before any technical plan details:
+1. **What you will see & do:** 3–5 everyday bullets translated from Layer 1 `MUST` `AC-XXX` scenarios (`"Do X → App shows Y"`).
+2. **Intentionally NOT in v1:** 2–3 everyday bullets from `Out of Scope` so missing expectations are caught immediately.
+3. **Run Settings:** `Verification Profile`, `UI Preview Checkpoint` (`Enabled` / `Disabled`), and the 1-line Discovery opt-in hint if Discovery was skipped.
+
+Then briefly link/summarize the Plan, `ACCEPTANCE.md`, and the add-on suggestions (only if Discovery ran), offer a 1-reply approval format (e.g., approve plan + install `#1, #2`, or approve plan and skip installs), and **STOP ONCE** to wait for explicit approval before entering Beat 2. If the user has not yet explicitly approved the finalized `DRAFT` contract (or changed `Verification Profile`, `UI Preview Checkpoint`, scope, or upgrades from any prior summary), update `ACCEPTANCE.md` (`Status: DRAFT`) and pause once for explicit approval before installing dependencies or writing production code. Even if the opening prompt asks to *"complete and verify end-to-end before handing over"* or you are invoked as a delegated subagent, still stop once at this Beat 1 gate unless the user explicitly writes an opt-out phrase (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`).

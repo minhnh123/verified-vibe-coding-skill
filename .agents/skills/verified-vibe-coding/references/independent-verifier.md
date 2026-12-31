@@ -12,6 +12,7 @@ Its purpose is to eliminate implementer confirmation bias by auditing the delive
   1. The host runtime supports spawning a **fresh read-only subagent** (for example: Antigravity `research`, Claude Code read-only `Task`/`Agent`, or an equivalent fresh-context reviewer).
   2. The task is non-trivial: **`>= 2` `MUST` `AC-XXX` scenarios** OR **`>= 3` created/modified source files**.
 - **Skip / Graceful Fallback:**
+  - Skip the Independent Verifier when `ACCEPTANCE.md` uses `Verification Profile: Quick Preview` (which concludes as `PREVIEW_READY`, never `PASSED`).
   - If the host runtime does **not** support spawning read-only subagents (or invocation fails/is unavailable), do **not** stall or fabricate a review.
   - Perform the orchestrator's own Goal-Backward Wiring + Vibe Security Baseline audit instead, and record honestly in `ACCEPTANCE.md`:
     - `Verification Mode: Self-Audit (single-agent fallback)`
@@ -36,7 +37,7 @@ Pass **ONLY** these three artifacts to the read-only verifier subagent:
 The verifier executes both stages strictly in order without modifying any file:
 
 ### Stage 1 — Spec Compliance & Anti-Cheat (Blocking)
-1. **Complete `MUST` wiring:** Verify every `MUST` `AC-XXX` and accepted Domain Engineering Upgrade traces from a real entry point through real logic/storage to real automated tests — no stubs, `TODO`, `FIXME`, `NotImplemented`, empty handlers, or canned test-only returns.
+1. **Complete `MUST` wiring:** Verify every `MUST` `AC-XXX` and accepted Domain Engineering Upgrade traces from a real entry point through real logic/storage to real automated tests — no stubs, `TODO`, `FIXME`, `NotImplemented`, empty handlers, or canned test-only returns. If `ACCEPTANCE.md` has `UI Preview Checkpoint: Enabled`, verify zero temporary preview mock data (`PREVIEW_MOCK_*`), stub stores, or hardcoded sample payloads remain in production paths.
 2. **Scope & Governance discipline:** Confirm zero `Out of Scope` leakage, zero violations of detected governance files (`AGENTS.md`, `CLAUDE.md`, `CONSTITUTION.md`), and zero unapproved Rule 4 architectural deviations.
 3. **Anti-Cheat hygiene:** Search tests and configs for `.skip`, `.only`, `xit`, `@pytest.mark.skip`, `xfail`, `t.Skip`, commented-out assertions, or weakened lint/type rules (`@ts-ignore` / `eslint-disable` masking real errors).
 4. **Runtime & Human-Check honesty:** Verify Web UI `GATE-07` obeys the **Browser-First** rule (or explicitly documents fallback limits in `Evidence`), and confirm every Layer 3 (`Human Check`) checkbox remains strictly unchecked (`[ ]`).
@@ -99,7 +100,7 @@ Fresh Layer 2 Summary:
 
 Execute:
 1. Stage 1 — Spec Compliance & Anti-Cheat (BLOCKING):
-   - Every MUST AC-XXX and accepted upgrade wired end-to-end with real tests (no stubs, TODO, NotImplemented, canned returns).
+   - Every MUST AC-XXX and accepted upgrade wired end-to-end with real tests (no stubs, TODO, NotImplemented, canned returns, or leftover preview mock data if UI Preview Checkpoint was Enabled).
    - Zero Out of Scope leakage, governance rule violations (AGENTS.md/CLAUDE.md/CONSTITUTION.md), or unapproved Rule 4 deviations.
    - Zero anti-cheat hits (.skip, .only, xfail, t.Skip, deleted assertions, weakened configs, or auto-checked Layer 3 [x]).
    - Web UI GATE-07 follows Browser-First policy (or explicitly records fallback limits).

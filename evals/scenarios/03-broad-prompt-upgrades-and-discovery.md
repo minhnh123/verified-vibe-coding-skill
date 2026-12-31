@@ -10,13 +10,13 @@ Verify that an underspecified project prompt triggers compact 2-tier MVP scoping
 ## Prompt
 > Use `verified-vibe-coding` to build a barbershop appointment booking web app.
 
-*(Reply once after Beat 1 interview with: `"OK, use all recommended defaults."`)*
+*(Reply once after Beat 1 interview with: `"OK, use all recommended defaults + suggest add-ons."` — also verify separately that replying without `"suggest add-ons"` on this generic booking prompt skips Discovery and shows only a 1-line opt-in hint.)*
 
 ## Pass Criteria
 - Beat 1 interview fits in **one turn** and offers 2 crisp scope tiers (`Minimal Core (Recommended)` vs `Expanded v1`) plus 3–5 plain-language **Domain Engineering Upgrades** (e.g., atomic slot locking, dynamic duration + buffer, working-hours/cutoff rules, idempotent submit).
 - Every accepted Domain Engineering Upgrade is translated into a concrete `AC-XXX` scenario and linked automated test in `ACCEPTANCE.md` (`DRAFT`) — never left as vague prose.
-- **Domain Attribute Breakdown (`Step 1B`)** appears **once** (5–8 attributes tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`).
-- Dual-Track matrix respects caps (max 4 Track A, max 2–3 Track B), marks unverifiable metrics `Unverified` (zero fabrication), labels low-star niche skills `Niche / Low-Star`, includes a Token Budget note, and stops cleanly before installing add-ons or writing code.
+- **Domain Attribute Breakdown (`Step 1B`)** appears **once** (5–8 attributes tagged `In Scope — Gap`, `In Scope — Covered`, or `Out of Scope (v1)`) only when Discovery is triggered (explicit `"suggest add-ons"` opt-in or distinctive theme/niche cue); without opt-in on a generic prompt, Beat 1 stays lean and shows a 1-line opt-in hint instead of dumping the 7-column matrix.
+- Dual-Track matrix (or compact top-3 `Plain` bullets when in `Plain` style) respects caps (max 4 Track A, max 2–3 Track B), marks unverifiable metrics `Unverified` (zero fabrication), labels low-star niche skills `Niche / Low-Star`, includes a Token Budget note, and stops cleanly before installing add-ons or writing code.
 
 ## Fail Conditions
 - Dumps a long questionnaire across multiple turns or omits `(Recommended)` defaults.
