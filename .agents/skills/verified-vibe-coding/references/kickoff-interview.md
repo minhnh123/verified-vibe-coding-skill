@@ -26,7 +26,7 @@ Inspect the workspace silently before writing the interview message:
      2. **Core libraries & conventions to reuse** (state, validation, ORM/DB, HTTP client, test harness).
      3. **Error handling & code style conventions** (result wrappers, logging, naming, linting).
      4. **Touch vs. do-not-touch module boundaries** (safe targets vs. unrelated code to leave intact).
-   - If practical, run existing non-destructive checks (or check recent status) so `Baseline Status` in `ACCEPTANCE.md` reflects reality before any edits.
+   - Check recent status and read-only facts only; run the repo's existing build/test scripts for `Baseline Status` only when the user owns the repo, never executing unfamiliar scripts before Beat 1 approval (otherwise record `Baseline Status: not run`).
 5. **No redundant questions:** Never ask the user about stack details, runtimes, or conventions already explicitly declared by the repo or the user's opening prompt. Confirm them briefly instead.
 
 ---
@@ -81,7 +81,7 @@ Detect tone automatically from the opening prompt and workspace scan — **never
 ### Optional Execution Toggles (Folded Into Beat 1)
 
 Offer these compact choices inside the same single Beat 1 turn (zero extra rounds):
-- **`Verification Profile`:** `Verified (Recommended)` vs **`Quick Preview`** (faster, lower-token prototype run: keeps `GATE-01`..`GATE-03`, Browser-First `GATE-07`, and Secrets & Env Hygiene; marks `GATE-05`/`GATE-06` as `N/A — Quick Preview profile` and skips Independent Verifier; ends as `PREVIEW_READY`, upgradeable to `Verified` in one reply).
+- **`Verification Profile`:** `Verified (Recommended)` vs **`Quick Preview`** (faster, lower-token prototype run: keeps `GATE-01`..`GATE-03`, `GATE-07` (Browser-First for Web UIs), and Secrets & Env Hygiene; marks `GATE-05`/`GATE-06` as `N/A — Quick Preview profile` and skips Independent Verifier; ends as `PREVIEW_READY`, upgradeable to `Verified` in one reply).
 - **`UI Preview Checkpoint` *(UI projects only — Web, Mobile, Browser Game; omit for Backend API / CLI / Script / Library)*:** **Disabled by default.** Offer it as an optional toggle and enable it **only** if the user explicitly opts in during Beat 1.
 
 ### Interaction Rules
@@ -183,4 +183,4 @@ Render the Beat 1 approval message cleanly in the **user's language** so the mos
 
 **In `Technical` style:** Open with the **30-Second Plain Summary**, then concisely link/summarize the Implementation Plan, `ACCEPTANCE.md`, and the 7-column Dual-Track Discovery table directly above the 1-reply numbered approval menu.
 
-**STOP ONCE** to wait for explicit approval before entering Beat 2. If the user has not yet explicitly approved the finalized `DRAFT` contract (or changed `Verification Profile`, `UI Preview Checkpoint`, scope, or upgrades from any prior summary), update `ACCEPTANCE.md` (`Status: DRAFT`) and pause once for explicit approval before installing dependencies or writing production code. Even if the opening prompt asks to *"complete and verify end-to-end before handing over"* or you are invoked as a delegated subagent, still stop once at this Beat 1 gate unless the user explicitly writes an opt-out phrase (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`).
+**STOP ONCE** to wait for explicit approval before entering Beat 2. If the user has not yet explicitly approved the finalized `DRAFT` contract (or changed `Verification Profile`, `UI Preview Checkpoint`, scope, or upgrades from any prior summary), update `ACCEPTANCE.md` (`Status: DRAFT`) and pause once for explicit approval before installing dependencies or writing production code. Even if the opening prompt asks to *"complete and verify end-to-end before handing over"* or you are invoked as a delegated subagent, still stop once at this Beat 1 gate unless the user explicitly types an opt-out phrase in chat (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`), or you are in Resume Mode or Fast Iterate Mode.

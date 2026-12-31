@@ -124,6 +124,6 @@ The autonomous loop may declare **DONE** if and only if:
 - [ ] No temporary debug files, broken mocks, or skipped tests were left behind.
 
 **Final Run Verdict:** `PENDING` | `PREVIEW_READY` | `PASSED` | `BLOCKED` *(Note: `Quick Preview` profile may only conclude as `PREVIEW_READY`, never `PASSED`.)*
-**Verification Mode:** `Independent Verifier (2-Stage)` | `Self-Audit (single-agent fallback)`
+**Verification Mode:** `Independent Verifier (2-Stage)` | `Self-Audit (below threshold)` | `Self-Audit (single-agent fallback)`
 **Final Verification Timestamp:** `<YYYY-MM-DD HH:MM>`
 **Unresolved Escalations:** `<None | IMP-001, ...>`

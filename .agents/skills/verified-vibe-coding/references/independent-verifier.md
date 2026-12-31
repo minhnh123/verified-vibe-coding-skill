@@ -13,6 +13,7 @@ Its purpose is to eliminate implementer confirmation bias by auditing the delive
   2. The task is non-trivial: **`>= 2` `MUST` `AC-XXX` scenarios** OR **`>= 3` created/modified source files**.
 - **Skip / Graceful Fallback:**
   - Skip the Independent Verifier when `ACCEPTANCE.md` uses `Verification Profile: Quick Preview` (which concludes as `PREVIEW_READY`, never `PASSED`).
+  - Below the threshold above (fewer than `2` `MUST` ACs and fewer than `3` changed source files): run the orchestrator's own audit and record `Verification Mode: Self-Audit (below threshold)`.
   - If the host runtime does **not** support spawning read-only subagents (or invocation fails/is unavailable), do **not** stall or fabricate a review.
   - Perform the orchestrator's own Goal-Backward Wiring + Vibe Security Baseline audit instead, and record honestly in `ACCEPTANCE.md`:
     - `Verification Mode: Self-Audit (single-agent fallback)`
@@ -25,7 +26,7 @@ Its purpose is to eliminate implementer confirmation bias by auditing the delive
 
 Pass **ONLY** these three artifacts to the read-only verifier subagent:
 1. **Project root path + `ACCEPTANCE.md`** (the approved contract, scope exclusions, governance file pointer, and Layer 1–3 definitions).
-2. **Changed files / diff:** list of created/modified files (plus `git diff --stat` / `git diff` from the baseline checkpoint when `.git` exists).
+2. **Changed files / diff:** list of created/modified files (plus `git status --porcelain` and `git diff <baseline SHA>` when `.git` exists; pass untracked `??` files by path because `git diff` omits them).
 3. **Final fresh Layer 2 summary:** exact commands run and exit codes for `GATE-01`..`GATE-07` (including any `N/A` rationale or HTTP-fallback note).
 
 **Do NOT pass** the implementer's prior chat transcript, repair attempt stories, excuses, or self-congratulatory summaries. The verifier must judge only the contract and the code on disk.

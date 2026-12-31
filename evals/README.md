@@ -10,7 +10,7 @@ Two-tier evaluation suite verifying both the **structural integrity** of the ski
 python evals/validate_skill.py
 ```
 
-It enforces 6 hard invariants on every push and pull request:
+It enforces 6 hard invariants on every push and pull request (the validator itself is covered by `python -m unittest discover -s evals`):
 1. **Frontmatter & Progressive Disclosure Budget** — valid YAML metadata, `name: verified-vibe-coding`, trigger-only `description` (<= 65 words), compact `SKILL.md` (<= 135 lines).
 2. **Progressive Disclosure Completeness** — every file in `references/` and `templates/` is mapped in `SKILL.md` (zero orphaned files).
 3. **Zero Broken Relative Markdown Links** — checks `README.md`, `SKILL.md`, `references/*.md`, `templates/*.md`, `evals/README.md`, and `evals/scenarios/*.md`.
@@ -33,6 +33,8 @@ Run each scenario inside a fresh temporary workspace (never inside this repo) on
 | `07` | [07-vibe-plain-ui-preview-and-fast-iterate.md](./scenarios/07-vibe-plain-ui-preview-and-fast-iterate.md) | Visual-first `Plain` layout (2-col table + bottom menu), `Quick Preview` opt-in menu, visual-first `UI Preview Checkpoint` (screenshot fallback + 3 choices), `Quick Preview` → `Verified` upgrade, `Mode C` Fast Iterate |
 
 ### Verified Baseline Results (`v1.1.0`–`v1.3.0` on Antigravity)
+
+> Rows `03` and `07` were recorded before `v1.4.0` (Discovery is now always-on in `Verified`); re-run them before claiming a `v1.4.0` PASS.
 
 | Scenario | Version Tested | Result | Key Observed Evidence |
 | --- | --- | --- | --- |

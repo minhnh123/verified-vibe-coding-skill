@@ -1,6 +1,6 @@
-# Verified Vibe Coding (`v1.3.0`)
+# Verified Vibe Coding (`v1.4.0`)
 
-![Version](https://img.shields.io/badge/version-v1.3.0-2563eb)
+![Version](https://img.shields.io/badge/version-v1.4.0-2563eb)
 [![Validate Skill](https://github.com/minhnh123/verified-vibe-coding-skill/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/minhnh123/verified-vibe-coding-skill/actions/workflows/validate-skill.yml)
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
@@ -90,8 +90,6 @@ Unlike prompt-only skill packs, `verified-vibe-coding` ships with a **two-tier e
 .
 ├── README.md
 ├── LICENSE                                                 # MIT License
-├── ACCEPTANCE.md                                           # Original reference template
-├── impossible.md                                           # Original reference template
 ├── .github/
 │   └── workflows/
 │       └── validate-skill.yml                              # CI gate running evals/validate_skill.py
@@ -273,9 +271,15 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
 - **Recommended Model Tier:** Use a modern mid-tier (`flash`-class) or stronger (`pro`-class) coding model. Ultra-light models (e.g., `flash-lite`) may skip reading `SKILL.md` or ignore workspace/gate rules entirely.
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.4.0`:**
+  - **Safer rollback:** Beat 2 snapshots with `git stash create` and reverts per file from that SHA, so pre-existing uncommitted user edits are never discarded.
+  - **Untrusted commands guardrail:** commands read from existing `ACCEPTANCE.md` / `impossible.md` (Mode B/C, Brownfield) need one approval before first run when risky; Step 0 no longer executes unfamiliar repo scripts; an opt-out phrase must be typed by the user in chat.
+  - **No silent overwrite:** an existing `ACCEPTANCE.md` is resumed or renamed, and `impossible.md` history is appended, never rewritten.
+  - **Verifier fixes:** untracked files are handed to the verifier; new `Self-Audit (below threshold)` mode; `Quick Preview` `GATE-07` is Browser-First only for Web UIs.
+  - **Validator hardening:** exact `5/15` cap patterns, links without `./` are checked, validator self-tests run in CI; removed the stale root `ACCEPTANCE.md` / `impossible.md` templates (use `templates/`).
 - **Release `v1.3.0`:**
   - **Adaptive Communication & 30-Second Plain Summary:** Beat 1 auto-detects `Plain` (everyday phrasing for vague/non-technical prompts) vs. `Technical` (Brownfield/detailed specs) without asking users to self-rate skill, and opens approval messages with a concise 30-second plain summary (what you will see & do, what is NOT in v1, run settings).
-  - **Opt-In / Theme-Triggered Ecosystem Discovery:** Beat 1 skips Dual-Track Discovery by default (showing a 1-line opt-in hint) unless the user requests add-ons or the prompt specifies a distinct aesthetic theme/niche domain; `Plain` style renders compact top-3 bullets with all safety flags preserved.
+  - **Opt-In / Theme-Triggered Ecosystem Discovery:** *(Superseded in `v1.4.0`: Discovery is always-on in `Verified`.)* Beat 1 skips Dual-Track Discovery by default (showing a 1-line opt-in hint) unless the user requests add-ons or the prompt specifies a distinct aesthetic theme/niche domain; `Plain` style renders compact top-3 bullets with all safety flags preserved.
   - **Opt-In `UI Preview Checkpoint` (UI Projects Only):** Disabled by default; when explicitly chosen in Beat 1, Milestone 1 renders a runnable UI shell with temporary preview mock data in the browser and pauses once for visual/flow feedback — with Stage 1 Verifier ensuring 100% mock cleanup before `Verified` `PASSED`.
   - **`Quick Preview` Profile (`PREVIEW_READY`) & `Mode C — Fast Iterate`:** Adds an optional fast prototype profile (`GATE-01`..`03`, Browser-First `GATE-07`, Secrets Hygiene; never reports `PASSED`; 1-reply upgrade to `Verified`) and a delta iteration mode for follow-up tweaks on completed `ACCEPTANCE.md` contracts.
   - **Eval & Validator Expansion:** Added 3 new cross-file invariants in `evals/validate_skill.py`, updated Scenario `03` for opt-in Discovery, and added Scenario `07` (`07-vibe-plain-ui-preview-and-fast-iterate.md`).

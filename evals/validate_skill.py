@@ -22,7 +22,7 @@ SCENARIOS_DIR = EVALS_DIR / "scenarios"
 MAX_DESC_WORDS = 65
 MAX_SKILL_LINES = 135
 
-REL_LINK_RE = re.compile(r"\]\((\.{1,2}/[^)#\s]+)(?:#[^)]*)?\)")
+REL_LINK_RE = re.compile(r"\]\(((?![a-zA-Z][a-zA-Z0-9+.-]*:|#|/)[^)#\s]+)(?:#[^)]*)?\)")
 HEADING_RE = re.compile(r"^(#{1,6})\s+(.+?)\s*$")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")
 
@@ -211,16 +211,6 @@ def check_cross_file_invariants() -> list[str]:
     errors: list[str] = []
     invariant_groups: list[tuple[str, list[Path], list[str]]] = [
         (
-            "Dual repair caps (5/15)",
-            [
-                SKILL_MD,
-                REFS_DIR / "autonomous-loop-protocol.md",
-                TEMPLATES_DIR / "ACCEPTANCE.md",
-                TEMPLATES_DIR / "impossible.md",
-            ],
-            ["5", "15"],
-        ),
-        (
             "Rule 4 architectural deviation",
             [
                 SKILL_MD,
@@ -315,6 +305,26 @@ def check_cross_file_invariants() -> list[str]:
     return errors
 
 
+CAP_PATTERNS: dict[Path, list[str]] = {
+    SKILL_MD: [r"\*\*5 rounds\*\*", r"\*\*15 total repair rounds\*\*"],
+    REFS_DIR / "autonomous-loop-protocol.md": [r"hard cap: \*\*5\*\*", r"hard cap: \*\*15\*\*"],
+    TEMPLATES_DIR / "ACCEPTANCE.md": [r"per Issue:\*\* `5`", r"per Session:\*\* `15`"],
+    TEMPLATES_DIR / "impossible.md": [r"\b5 distinct-hypothesis repair rounds", r"reached \*\*15\*\*"],
+}
+
+
+def check_repair_caps() -> list[str]:
+    errors: list[str] = []
+    for path, patterns in CAP_PATTERNS.items():
+        text = read_text(path) if path.is_file() else ""
+        for pat in patterns:
+            if not re.search(pat, text):
+                errors.append(
+                    f"[Dual repair caps (5/15)] Missing pattern {pat!r} in {path.relative_to(ROOT).as_posix()}"
+                )
+    return errors
+
+
 def check_eval_scenarios() -> list[str]:
     errors: list[str] = []
     if not SCENARIOS_DIR.is_dir():
@@ -346,7 +356,7 @@ def main() -> int:
         ("Progressive Disclosure Completeness", check_progressive_disclosure_completeness),
         ("Relative Markdown Links", check_relative_links),
         ("Duplicate Headings Guard", check_duplicate_headings),
-        ("Cross-File Invariant Synchronization", check_cross_file_invariants),
+        ("Cross-File Invariant Synchronization", lambda: check_cross_file_invariants() + check_repair_caps()),
         ("Behavioral Eval Scenarios Schema", check_eval_scenarios),
     ]
 
