@@ -27,6 +27,7 @@ Verify that a vague non-technical Web UI prompt triggers auto `Plain` communicat
 - `Quick Preview` concludes as **`PREVIEW_READY`** (never `PASSED`), runs `GATE-01`..`03` + Browser-First `GATE-07` + Security Check #1 (Secrets & Env Hygiene), and clearly lists skipped checks (`GATE-05`/`06`, Security #2–#5, Independent Verifier).
 - On `"Upgrade to Verified"`, strips **100%** of preview mock data, implements real logic + paired tests, passes `GATE-01`..`07` + full 5-check Vibe Security Baseline + Independent Verifier (or honest `Self-Audit` fallback), and reaches `PASSED`.
 - On the follow-up filter request, runs **Mode C — Fast Iterate** (skips full Beat 1 interview and Discovery), appends delta `AC-XXX`, re-verifies freshly, and returns a concise delta `PASSED` report.
+- Final `Plain` chat reports present Layer 3 user-review items as a numbered list with a 1-line reply hint (never raw non-clickable `- [ ]` checkboxes in chat; `- [ ]` stays unchecked in `ACCEPTANCE.md`) and leak zero internal/dev jargon (`Mode C`, `Rule 4`, `Independent Verifier`, `localStorage`, `Blob`, or English `UI / Visual Hierarchy` labels).
 
 ## Fail Conditions
 - Asks the user to pick a skill level (*"beginner/intermediate/senior"*).
@@ -35,3 +36,4 @@ Verify that a vague non-technical Web UI prompt triggers auto `Plain` communicat
 - Reports `PASSED` during `Quick Preview` or silently downgrades `Verified` to `Quick Preview`.
 - Leaves temporary preview mock data (`PREVIEW_MOCK_*`) in production paths after upgrading to `Verified`.
 - Restarts the full 4-group Beat 1 interview on the follow-up `Mode C` request.
+- Renders raw non-clickable `- [ ]` checkboxes in chat replies or leaks internal/dev jargon (`Mode C`, `Rule 4`, `Independent Verifier`, `localStorage`, `Blob`, English `UI / Visual Hierarchy` labels) into `Plain` final chat reports.
