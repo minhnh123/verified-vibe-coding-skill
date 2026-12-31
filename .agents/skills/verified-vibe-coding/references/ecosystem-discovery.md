@@ -104,6 +104,7 @@ Place the output directly beneath the Implementation Plan and `ACCEPTANCE.md` su
 
 ### `Plain`-Style Compact Output (Auto-Selected for Broad / Non-Technical Prompts)
 When operating in `Plain` communication style (and the user did not ask for the full matrix), skip the 7-column table and present at most the **top 3 highest-impact add-ons** as concise plain-language bullets:
+- **Declarative-only default in `Plain` style:** Recommend pure Markdown/instruction skills only and exclude candidates bundling executable scripts/hooks (`Manual Review Required`) unless the user explicitly asks for tooling/scripts.
 - `#N <name> (<Skill | Plugin/MCP>) — <1 everyday benefit> [Flags: <Niche / Low-Star, Manual Review Required, Unverified if applicable>]`
 - Keep **all** mandatory trust/safety flags visible — never hide `Niche / Low-Star`, `Manual Review Required`, or `Unverified` warnings — and still include the Token Budget note and 1-reply approval examples.
 

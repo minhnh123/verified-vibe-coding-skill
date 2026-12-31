@@ -204,7 +204,7 @@ Include these sections concisely in the user's language:
 1. **Verdict & Round Summary:** `BLOCKED` status, repair rounds used (`<X> / 5` per blocked issue, `<total> / 15` session total), trigger reason(s), and `Owner` (`FUTURE_MODEL` vs `HUMAN`).
 2. **Verified Working Parts:** List `AC-XXX` and `GATE-XX` items confirmed `PASS` (with post-rollback green proof).
 3. **Blocked Item(s) & Root Cause:** Concise summary referencing `IMP-XXX` (full logs, handoff snapshot, and attempt table live in `impossible.md`).
-4. **Next Action (By Owner):** For `HUMAN` blockers, present the exact decision, env var, approval, or Option A/B fallback needed from the user. For `FUTURE_MODEL` blockers, state that the entry is ready for Model-to-Future-Model Handoff via `impossible.md` (with the target brief and re-verification command recorded inside).
+4. **Next Action (By Owner):** For `HUMAN` blockers, present the exact decision, env var, approval, or Option A/B fallback needed from the user (in `Plain` style, translate into at most **3 everyday step-by-step actions** with zero unnecessary jargon). For `FUTURE_MODEL` blockers, state that the entry is ready for Model-to-Future-Model Handoff via `impossible.md` and include a **1-line copy-paste resume prompt** so the user can switch to a stronger model and trigger Mode B immediately.
 5. **Links:** Clickable links to both `impossible.md` and `ACCEPTANCE.md`.
 
 ---

@@ -271,6 +271,7 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 ## Compatibility & Release Notes
 
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
+- **Recommended Model Tier:** Use a modern mid-tier (`flash`-class) or stronger (`pro`-class) coding model. Ultra-light models (e.g., `flash-lite`) may skip reading `SKILL.md` or ignore workspace/gate rules entirely.
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
 - **Release `v1.3.0`:**
   - **Adaptive Communication & 30-Second Plain Summary:** Beat 1 auto-detects `Plain` (everyday phrasing for vague/non-technical prompts) vs. `Technical` (Brownfield/detailed specs) without asking users to self-rate skill, and opens approval messages with a concise 30-second plain summary (what you will see & do, what is NOT in v1, run settings).

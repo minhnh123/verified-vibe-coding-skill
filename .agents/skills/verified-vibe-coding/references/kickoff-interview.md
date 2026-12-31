@@ -99,7 +99,8 @@ Prefer minimal, zero-paid-API, locally verifiable stacks when the user has no pr
 
 | Project Archetype | Recommended Stack | Storage (MVP) | Test & Smoke Strategy |
 | --- | --- | --- | --- |
-| **Web App** | TypeScript + Vite + React (or Next.js if SSR/API routes needed), `pnpm`/`npm` | In-memory or SQLite / `localStorage` | `tsc`, ESLint/Biome, Vitest + Testing Library, Playwright or HTTP smoke test |
+| **Web App (Simple / Offline / Non-Coder)** | Zero-build Vanilla HTML/CSS/JS (opens directly via `index.html`, no npm server needed) | `localStorage` (+ optional JSON backup) | `node --check`, `node --test` on pure logic, headless browser smoke test (`file://` or local HTTP) |
+| **Web App (Multi-View / Full-Stack)** | TypeScript + Vite + React (or Next.js if SSR/API routes needed), `pnpm`/`npm` | In-memory or SQLite / `localStorage` | `tsc`, ESLint/Biome, Vitest + Testing Library, Playwright or HTTP smoke test |
 | **Backend API** | FastAPI (`uv`/`pytest`) or Express/Fastify TS (`vitest`) or Go `net/http` | SQLite local file (easily swappable later) | Typecheck + lint, unit & API integration tests, live HTTP start → probe → stop |
 | **CLI Tool** | Python (`typer`/`click` + `pytest`) or Node/TS (`commander` + `vitest`) or Go | Local JSON/YAML/SQLite file | Build/check + unit tests, real CLI run on temp fixtures verifying exit code `0` and error path non-zero |
 | **Automation / Data Script** | Python 3.11+ (`uv`/venv + `ruff` + `pytest`) or PowerShell/Node | Local input/output files in temp dir | Static/lint check, unit tests on pure transforms, dry-run/fixture run verifying idempotency |
@@ -172,5 +173,6 @@ Open the Beat 1 approval message (in the **user's language**) with a **30-Second
 1. **What you will see & do:** 3–5 everyday bullets translated from Layer 1 `MUST` `AC-XXX` scenarios (`"Do X → App shows Y"`).
 2. **Intentionally NOT in v1:** 2–3 everyday bullets from `Out of Scope` so missing expectations are caught immediately.
 3. **Run Settings:** `Verification Profile`, `UI Preview Checkpoint` (`Enabled` / `Disabled`), and the 1-line Discovery opt-in hint if Discovery was skipped.
+4. **Quick Scope Check (`Plain` style):** End the summary with 1 short prompt inviting the user to call out any single item under *"Intentionally NOT in v1"* that they actually need now before approving.
 
 Then briefly link/summarize the Plan, `ACCEPTANCE.md`, and the add-on suggestions (only if Discovery ran), offer a 1-reply approval format (e.g., approve plan + install `#1, #2`, or approve plan and skip installs), and **STOP ONCE** to wait for explicit approval before entering Beat 2. If the user has not yet explicitly approved the finalized `DRAFT` contract (or changed `Verification Profile`, `UI Preview Checkpoint`, scope, or upgrades from any prior summary), update `ACCEPTANCE.md` (`Status: DRAFT`) and pause once for explicit approval before installing dependencies or writing production code. Even if the opening prompt asks to *"complete and verify end-to-end before handing over"* or you are invoked as a delegated subagent, still stop once at this Beat 1 gate unless the user explicitly writes an opt-out phrase (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`).
