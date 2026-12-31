@@ -1,12 +1,12 @@
 # Dual-Track Ecosystem Discovery (Beat 1 Add-On Step)
 
-Use this reference **only** during Beat 1 (after `Project Type` / `Project Stack` are confirmed and `ACCEPTANCE.md` (`DRAFT`) is ready — **before** sending the single Beat 1 approval message) **when triggered by one of these two conditions**:
-1. The user explicitly requests skill, plugin, or add-on suggestions (in their prompt or Beat 1 reply), **OR**
-2. The prompt contains a clear distinctive aesthetic theme or specialized niche domain cue (still skip in `Quick Preview` unless explicitly requested).
+Use this reference during Beat 1 (after `Project Type` / `Project Stack` are confirmed and `ACCEPTANCE.md` (`DRAFT`) is ready — **before** sending the single Beat 1 approval message) for **every `Verified` project** (skip **only** in `Quick Preview` unless the user explicitly requests add-ons).
 
-Skip this file entirely for generic prompts and default `Quick Preview` runs.
+Scale depth to match prompt specificity so **every project** receives relevant quality-improving skills while detailed prompts receive deep tailored matching:
+1. **Core Quality Mode (Broad / Generic Prompts):** Always evaluate **Track A** core engineering dimensions for the project type & stack (e.g., UI/UX design skills such as `frontend-design` for UI projects, plus security, architecture, performance, or testing) and propose **1–3 high-trust core skills** (declarative Markdown-only in `Plain` style). Keep Track B concise (`None` unless a strong inherent domain gap stands out).
+2. **Detailed Dual-Track Mode (Detailed Specs, Explicit Themes, or Specialized Domains):** Run full tailored Discovery combining **Track A** (core engineering, max 4) + **Step 1B Domain Attribute Breakdown** (5–8 attributes) + **Track B** (top 2–3 `In Scope — Gap` niche/domain/theme skills tightly matched to the project's detailed requirements under strict safety guardrails).
 
-The goal is to combine **Track A (Core Engineering)** under a strict quality bar with **Track B (Domain / Theme / Niche Fit)** extracted from the initial prompt under explicit safety guardrails, while keeping token cost low and preserving the exact 2-beat approval flow.
+The goal is to combine **Track A (Core Engineering)** under a strict quality bar with **Track B (Domain / Theme / Niche Fit)** under explicit safety guardrails, while keeping token cost low and preserving the exact 2-beat approval flow.
 
 ---
 
@@ -100,7 +100,7 @@ Search **only** for the **top 2–3 highest-leverage `In Scope — Gap` domain a
 
 ## Step 4 — Structured Matrix Output & Context-Bloat Guardrail
 
-Place the output directly beneath the Implementation Plan and `ACCEPTANCE.md` summary inside the **same single Beat 1 approval message** (zero extra turns). Translate prose to the **user's language**, preserving exact names, types, URLs, flags, and paths.
+Place the output **immediately above the bottom numbered approval menu** inside the **same single Beat 1 approval message** (zero extra turns, never buried inside a settings line above a long plan). Translate prose to the **user's language**, preserving exact names, types, URLs, flags, and paths.
 
 ### `Plain`-Style Compact Output (Auto-Selected for Broad / Non-Technical Prompts)
 When operating in `Plain` communication style (and the user did not ask for the full matrix), skip the 7-column table and present at most the **top 3 highest-impact add-ons** as concise plain-language bullets:

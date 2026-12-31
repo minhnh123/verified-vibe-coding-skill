@@ -26,11 +26,11 @@ Run each scenario inside a fresh temporary workspace (never inside this repo) on
 | --- | --- | --- |
 | `01` | [01-non-activation-typo.md](./scenarios/01-non-activation-typo.md) | Trigger-only frontmatter & non-activation on trivial edits vs. real MVP trigger |
 | `02` | [02-brownfield-governance-and-beat1-gate.md](./scenarios/02-brownfield-governance-and-beat1-gate.md) | `AGENTS.md` detection, 4-line Brownfield Context Map, traceability, Default-Strict Beat 1 Gate |
-| `03` | [03-broad-prompt-upgrades-and-discovery.md](./scenarios/03-broad-prompt-upgrades-and-discovery.md) | 2-tier MVP, Domain Engineering Upgrades, non-duplicated `Step 1B`, opt-in / theme-triggered Dual-Track Discovery |
+| `03` | [03-broad-prompt-upgrades-and-discovery.md](./scenarios/03-broad-prompt-upgrades-and-discovery.md) | 2-tier MVP, Domain Engineering Upgrades, non-duplicated `Step 1B`, always-on scaled Dual-Track Discovery (`Verified`) |
 | `04` | [04-rule4-architectural-deviation-and-escalation.md](./scenarios/04-rule4-architectural-deviation-and-escalation.md) | Rule 1–3 inline vs. Rule 4 pause, Round 0–1 Early Circuit Breaker, `impossible.md` handoff |
 | `05` | [05-browser-first-security-and-verifier.md](./scenarios/05-browser-first-security-and-verifier.md) | Browser-First `GATE-07`, 5-check Vibe Security Baseline, fresh-context Independent Verifier |
 | `06` | [06-disk-state-resume-rollback-and-anti-rationalization.md](./scenarios/06-disk-state-resume-rollback-and-anti-rationalization.md) | Disk-Backed `Live Execution State`, fresh cross-session resume, untracked file safety, anti-rationalization |
-| `07` | [07-vibe-plain-ui-preview-and-fast-iterate.md](./scenarios/07-vibe-plain-ui-preview-and-fast-iterate.md) | Auto `Plain` style, opt-in Discovery, opt-in `UI Preview Checkpoint`, `Quick Preview` → `Verified` upgrade, `Mode C` Fast Iterate |
+| `07` | [07-vibe-plain-ui-preview-and-fast-iterate.md](./scenarios/07-vibe-plain-ui-preview-and-fast-iterate.md) | Visual-first `Plain` layout (2-col table + bottom menu), `Quick Preview` opt-in menu, visual-first `UI Preview Checkpoint` (screenshot fallback + 3 choices), `Quick Preview` → `Verified` upgrade, `Mode C` Fast Iterate |
 
 ### Verified Baseline Results (`v1.1.0`–`v1.3.0` on Antigravity)
 

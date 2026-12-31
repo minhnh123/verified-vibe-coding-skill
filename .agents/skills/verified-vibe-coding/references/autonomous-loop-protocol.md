@@ -34,8 +34,10 @@ Use this reference during **Beat 2** immediately after the user approves the Imp
 Run this checkpoint **only** when `ACCEPTANCE.md` explicitly records `UI Preview Checkpoint: Enabled (UI Projects Only)` AND the project has a UI (Web App, Mobile App, Browser Game). Skip it entirely when `Disabled` or for Backend API / CLI / Script / Library projects.
 
 1. In **Milestone 1**, build a runnable vertical UI shell for the primary screen and `AC-001` flow using clearly marked temporary preview mock data (e.g., `PREVIEW_MOCK_*`).
-2. Run a quick build + Browser-First render check (confirming 0 `console.error` / `pageerror` and showing a live preview/screenshot when available).
-3. **Pause once** and ask the user in plain language whether the layout, visual direction, and interaction feel right before wiring full backend logic and tests.
+2. **Visual-First Render & Proof (Never Text-Link Only):** Run a quick build + Browser-First render check (0 `console.error` / `pageerror`) and deliver real visual proof of the UI:
+   - Prefer live browser view + embedded/attached screenshot(s) of the primary screen.
+   - **Mandatory Fallback when `browser` subagent / Chrome DevTools cannot connect** (e.g., remote debugging disabled): capture **1–2 real PNG screenshots** via local headless Edge/Chrome (e.g., `msedge --headless --screenshot` or CDP) and show/link the captured screenshot(s) directly, AND on local Windows auto-open the preview URL in the user's browser (`Start-Process <url>`) so the user sees the UI immediately without manual copy-paste.
+3. **Pause once with Concrete Numbered Feedback Choices:** Present the visual preview cleanly and end with **3 numbered options** in the user's language (`1.` Looks good — proceed to real logic & tests · `2.` Change colors / light-dark / visual style · `3.` Adjust specific layout / controls) so non-technical users can respond effortlessly.
 4. Write any user-requested UI/scope adjustments straight back into `ACCEPTANCE.md` cleanly — this is an approved checkpoint adjustment, not a Rule 4 violation.
 5. **Mandatory Mock-Cleanup Rule:** In `Verified` profile, **100%** of temporary preview mock data, stub stores, and sample payloads MUST be replaced with real wired logic before final verification (audited by the Goal-Backward Wiring Audit and Stage 1 Independent Verifier).
 
@@ -184,9 +186,9 @@ Do NOT claim `PASSED` based on partial runs or pre-edit logs:
 ## 7. Final Report Format (Render in User's Language — Default Vietnamese)
 
 ### When `PASSED`
-Include these sections concisely in the user's language:
+Include these sections concisely in the user's language *(in `Plain` style, lead with **Verdict + How to Open & Use Right Now** and **Layer 3 `Human Check`**, replace dense `AC-XXX`/`GATE-XX` + `.test.*` file walls with **1 short plain-language verification summary table**, and keep full commands/logs behind the clickable `ACCEPTANCE.md` link)*:
 1. **Verdict & Summary:** `PASSED` status, `Verification Mode` (`Independent Verifier (2-Stage)` vs `Self-Audit (single-agent fallback)`), 2–4 bullets describing what was built and key files created/modified.
-2. **Layer 1 Acceptance Matrix:** Compact table of `AC-XXX` (`Priority`, `Status`, `Linked Check`).
+2. **Layer 1 Acceptance Matrix:** Compact table of `AC-XXX` (`Priority`, `Status`, `Linked Check`) *(plain-language feature status table in `Plain` style)*.
 3. **Layer 2 Verification Evidence:** Exact command, exit code, and 1-line summary for each `GATE-01`..`GATE-07` (including any `N/A` rationale). Mention total repair rounds used (`<total> / 15`).
 4. **Deferred `SHOULD` Items (if any):** Explicitly list anything optional left out.
 5. **Layer 3 — `Human Check` (For User Review):** Present the unchecked subjective items cleanly so the user can inspect UI/UX/copy/domain feel.
