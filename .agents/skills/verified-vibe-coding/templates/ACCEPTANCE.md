@@ -116,10 +116,12 @@ The autonomous loop may declare **DONE** if and only if:
 - [ ] Every applicable gate in Layer 2 is `PASS` with recorded command output from the latest code state.
 - [ ] Goal-backward wiring verified: every `MUST` flow executes real end-to-end logic with no `TODO`, `NotImplemented`, or hardcoded stubs.
 - [ ] Vibe Security Baseline audit passed (secrets/env hygiene, input validation, auth boundaries if applicable, no raw error leakage, no stray debug routes).
+- [ ] Final audit completed via Independent Two-Stage Verifier (fresh read-only subagent) or documented Self-Audit fallback.
 - [ ] No unresolved blockers remain in `impossible.md` (otherwise final status is `BLOCKED`).
 - [ ] Layer 3 items are listed cleanly for the user's manual inspection.
 - [ ] No temporary debug files, broken mocks, or skipped tests were left behind.
 
 **Final Run Verdict:** `PENDING` | `PASSED` | `BLOCKED`
+**Verification Mode:** `Independent Verifier (2-Stage)` | `Self-Audit (single-agent fallback)`
 **Final Verification Timestamp:** `<YYYY-MM-DD HH:MM>`
 **Unresolved Escalations:** `<None | IMP-001, ...>`

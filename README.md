@@ -1,6 +1,7 @@
-# Verified Vibe Coding (`v1.1.1`)
+# Verified Vibe Coding (`v1.2.0`)
 
-![Version](https://img.shields.io/badge/version-v1.1.1-2563eb)
+![Version](https://img.shields.io/badge/version-v1.2.0-2563eb)
+[![Validate Skill](https://github.com/minhnh123/verified-vibe-coding-skill/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/minhnh123/verified-vibe-coding-skill/actions/workflows/validate-skill.yml)
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
 ![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
@@ -36,7 +37,8 @@ Unstructured AI coding loops often drift out of scope, skip tests, weaken assert
   3. Persists active milestone, clean Git checkpoint, and round counters directly in `ACCEPTANCE.md` (**Disk-Backed State**) so Beat 2 resumes cleanly after context compaction or interruption.
   4. Runs Layer 2 gates strictly in order: **`Static → Logic → Runtime`** (**Browser-First `GATE-07`** for Web UIs asserting 0 `console.error`/`pageerror`), enforces an **Anti-Rationalization Table**, and runs the **Vibe Security Baseline** audit before sign-off.
   5. Self-repairs with distinct root-cause hypotheses under dual hard caps (**5 rounds/issue**, **15 rounds/session**) with clean Git-assisted rollback on failed experiments.
-  6. Finishes with an evidence-backed **`PASSED`** report (plus unchecked Layer 3 `Human Check` items) or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
+  6. Runs a **Fresh-Context Independent Two-Stage Verifier** (read-only subagent: **Stage 1** Spec Compliance & Anti-Cheat → **Stage 2** Code Quality & Vibe Security Baseline; honest `Self-Audit` fallback when subagents are unavailable) before marking `PASSED`.
+  7. Finishes with an evidence-backed **`PASSED`** report (including `Verification Mode` and unchecked Layer 3 `Human Check` items) or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
 
 ### 2. Three-Layer Verification Contract (`ACCEPTANCE.md`)
 - **Layer 1 — Behavioral Scenarios (`Given–When–Then`):** Observable user flows (`AC-001`, `AC-002`, ...) with `MUST`/`SHOULD` priority, edge cases, and linked checks.
@@ -72,6 +74,15 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 
 ---
 
+## Evaluations & CI Quality Gate
+
+Unlike prompt-only skill packs, `verified-vibe-coding` ships with a **two-tier evaluation suite** in [evals/](./evals/README.md) enforced automatically by GitHub Actions:
+
+- **Static CI Validator (`python evals/validate_skill.py`):** Stdlib-only Python check enforcing trigger-only frontmatter budget, Progressive Disclosure completeness, zero broken relative links, zero duplicate headings, cross-file invariant sync (`5/15`, `Rule 4`, `Vibe Security Baseline`, `Live Execution State`, `Independent` Verifier, `auto-approve Beat 1`), and eval scenario schemas.
+- **6 Reproducible Behavioral Scenarios (`evals/scenarios/`):** Isolated sandbox tests covering non-activation, Brownfield `AGENTS.md` + Beat 1 Gate, broad-prompt Domain Upgrades + Dual-Track Discovery, Rule 4 architectural checkpoints, Browser-First `GATE-07` + security + Independent Verifier, and cross-session resume + anti-rationalization.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -80,6 +91,19 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 ├── LICENSE                                                 # MIT License
 ├── ACCEPTANCE.md                                           # Original reference template
 ├── impossible.md                                           # Original reference template
+├── .github/
+│   └── workflows/
+│       └── validate-skill.yml                              # CI gate running evals/validate_skill.py
+├── evals/
+│   ├── README.md                                           # Two-tier eval architecture & baseline scorecard
+│   ├── validate_skill.py                                   # Stdlib-only static & invariant validator
+│   └── scenarios/
+│       ├── 01-non-activation-typo.md
+│       ├── 02-brownfield-governance-and-beat1-gate.md
+│       ├── 03-broad-prompt-upgrades-and-discovery.md
+│       ├── 04-rule4-architectural-deviation-and-escalation.md
+│       ├── 05-browser-first-security-and-verifier.md
+│       └── 06-disk-state-resume-rollback-and-anti-rationalization.md
 ├── assets/
 │   └── showcase/
 │       ├── hyperdrive-drift-title-screen.png               # Hyperdrive Drift — 3D synthwave title & launch screen
@@ -94,7 +118,8 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
             │   ├── kickoff-interview.md                    # Beat 1: repo scan, 1-turn interview, defaults, DRAFT checklist
             │   ├── stack-gates-catalog.md                  # Layer 2 command catalog (Web, API, CLI, Script, Mobile)
             │   ├── ecosystem-discovery.md                  # Beat 1: Dual-Track discovery, safety inspection, Orchestrator Precedence
-            │   └── autonomous-loop-protocol.md             # Beat 2 & Mode B: tiered loop, 5/15 caps, circuit breakers, reports
+            │   ├── autonomous-loop-protocol.md             # Beat 2 & Mode B: tiered loop, 5/15 caps, circuit breakers, reports
+            │   └── independent-verifier.md                 # Beat 2 sign-off: fresh-context Two-Stage Verifier & fallback
             └── templates/
                 ├── ACCEPTANCE.md                           # 3-layer verification contract template
                 └── impossible.md                           # Escalation & Model-to-Future-Model handoff template
@@ -110,6 +135,7 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 | [ACCEPTANCE.md template](./.agents/skills/verified-vibe-coding/templates/ACCEPTANCE.md) | Beat 1 | Copied to project root as the live verification contract with Disk-Backed Execution State |
 | [ecosystem-discovery.md](./.agents/skills/verified-vibe-coding/references/ecosystem-discovery.md) | Beat 1 (after stack confirmed) | Dual-Track matrix + Domain Attribute Breakdown (Track A max 4 + Track B max 2–3), safety & precedence |
 | [autonomous-loop-protocol.md](./.agents/skills/verified-vibe-coding/references/autonomous-loop-protocol.md) | Beat 2 & Resume Mode | Disk-backed state, Git checkpoints, Deviation Rules 1–4, tiered loop, 5/15 caps, Anti-Rationalization table, Vibe Security Baseline, Mode B resume, reports |
+| [independent-verifier.md](./.agents/skills/verified-vibe-coding/references/independent-verifier.md) | Beat 2 (Final Sign-Off) | Fresh-context read-only Two-Stage Verifier (Stage 1 Spec & Anti-Cheat → Stage 2 Quality & Security), prompt template, and single-agent fallback |
 | [impossible.md template](./.agents/skills/verified-vibe-coding/templates/impossible.md) | Beat 2 (on trigger) & Resume Mode | Structured blocker log with `Owner` routing and handoff snapshot |
 
 ---
@@ -244,6 +270,10 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.2.0`:**
+  - **Fresh-Context Independent Two-Stage Verifier:** Added [independent-verifier.md](./.agents/skills/verified-vibe-coding/references/independent-verifier.md) loaded only at Final Sign-Off — spawns a read-only subagent with only `ACCEPTANCE.md`, changed files/diff, and fresh Layer 2 summary (**Stage 1** Spec Compliance & Anti-Cheat → **Stage 2** Code Quality & Vibe Security Baseline; max 2 passes inside `5/15` caps; explicit `Verification Mode` with honest `Self-Audit` fallback when subagents are unavailable).
+  - **Two-Tier Evaluation Suite (`evals/`):** Added stdlib-only [validate_skill.py](./evals/validate_skill.py) (6 structural & cross-file invariant checks) and 6 reproducible cross-agent behavioral scenarios in [evals/scenarios/](./evals/README.md).
+  - **GitHub Actions CI Gate:** Added `.github/workflows/validate-skill.yml` running `python evals/validate_skill.py` on every push to `main` and pull request, plus CI status badge.
 - **Release `v1.1.1`:**
   - Enforced **Default-Strict Beat 1 Approval Gate** across `SKILL.md`, `kickoff-interview.md`, and `autonomous-loop-protocol.md` (Anti-Rationalization Table): one-shot prompts asking to "build and verify end-to-end" still stop once for Beat 1 approval unless the user provides an explicit opt-out (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`) or is in Resume Mode.
 - **Release `v1.1.0`:**
@@ -269,7 +299,7 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 
 `verified-vibe-coding` synthesizes and adapts practical patterns pioneered by the open-source AI engineering community into a lightweight, two-beat Antigravity workflow:
 
-- **`obra/superpowers`** — root-cause-first debugging, fresh evidence-before-claims discipline, anti-rationalization enforcement, and trigger-only skill metadata.
+- **`obra/superpowers`** — root-cause-first debugging, fresh evidence-before-claims discipline, anti-rationalization enforcement, two-stage review (`Spec Compliance → Code Quality`), and trigger-only skill metadata.
 - **`gsd-build/get-shit-done` (GSD)** — goal-backward wiring audits, Brownfield codebase mapping, disk-backed state tracking, and executor deviation rules (especially Rule 4 architectural checkpoints).
 - **`github/spec-kit`** — constitution/governance file awareness and cross-artifact traceability checks.
 - **`HermeticOrmus/vibe-proof-skills` & `raroque/vibe-security-skill`** — practical baseline security hygiene checks for AI-generated full-stack apps.

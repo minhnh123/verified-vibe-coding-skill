@@ -146,6 +146,12 @@ Work backwards from every `MUST` scenario in `ACCEPTANCE.md`:
 - Confirm zero stray `TODO`, `FIXME`, `NotImplemented`, empty event handlers, or unwired routes remain in `MUST` paths.
 - Remove any temporary debug logs, scratch artifacts, or leftover fixture directories.
 
+### Independent Two-Stage Verifier (Fresh-Context Sign-Off)
+Load [independent-verifier.md](./independent-verifier.md) right after fresh Layer 2 gates pass (when the host runtime supports spawning a read-only subagent and the task has `>= 2` `MUST` ACs or `>= 3` changed source files):
+- Pass **only** `ACCEPTANCE.md`, changed files / diff, and the fresh Layer 2 summary (no implementer reasoning history).
+- Enforce **Stage 1 (Spec Compliance & Anti-Cheat)** → **Stage 2 (Code Quality & Vibe Security Baseline)**; max **2** verifier passes total per session, with blocking fixes counted against the `5/15` repair caps.
+- Record `Verification Mode` explicitly in `ACCEPTANCE.md` (`Independent Verifier (2-Stage)` or `Self-Audit (single-agent fallback)` when subagents are unavailable — never fabricate an independent pass).
+
 ### Fresh Full Verification Gate (`IDENTIFY → RUN → READ → VERIFY → CLAIM`)
 Do NOT claim `PASSED` based on partial runs or pre-edit logs:
 1. **IDENTIFY** every applicable gate in Layer 2 (`GATE-01`..`GATE-07`).
@@ -160,7 +166,7 @@ Do NOT claim `PASSED` based on partial runs or pre-edit logs:
 
 ### When `PASSED`
 Include these sections concisely in the user's language:
-1. **Verdict & Summary:** `PASSED` status, 2–4 bullets describing what was built and key files created/modified.
+1. **Verdict & Summary:** `PASSED` status, `Verification Mode` (`Independent Verifier (2-Stage)` vs `Self-Audit (single-agent fallback)`), 2–4 bullets describing what was built and key files created/modified.
 2. **Layer 1 Acceptance Matrix:** Compact table of `AC-XXX` (`Priority`, `Status`, `Linked Check`).
 3. **Layer 2 Verification Evidence:** Exact command, exit code, and 1-line summary for each `GATE-01`..`GATE-07` (including any `N/A` rationale). Mention total repair rounds used (`<total> / 15`).
 4. **Deferred `SHOULD` Items (if any):** Explicitly list anything optional left out.
