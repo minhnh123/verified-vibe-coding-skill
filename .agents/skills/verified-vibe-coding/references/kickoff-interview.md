@@ -143,8 +143,9 @@ After the user responds to the interview, produce both artifacts in English *(St
 ## Step 3 — Dual-Track Ecosystem Discovery & Domain Attribute Breakdown (Always-On in `Verified`, Scaled by Detail)
 
 Load [ecosystem-discovery.md](./ecosystem-discovery.md) for **every `Verified` project** — both broad/generic prompts and detailed specifications — so every project gets relevant quality-improving skill suggestions (skip **only** when `Verification Profile` is `Quick Preview` unless the user explicitly asks for add-ons; if skipped in `Quick Preview`, surface the opt-in offer as a numbered option in the bottom action menu, never buried inside a settings line):
-- **Broad / Generic Prompts (`Core Quality Mode`):** Always propose **1–3 core project-quality skills** matching the project type & stack (e.g., UI/UX design skills such as `frontend-design` for UI apps, plus security, architecture, or testing improvements — declarative Markdown-only in `Plain` style).
-- **Detailed Specs, Themes, or Specialized Domains (`Detailed Dual-Track Mode`):** Run full tailored Discovery — Track A core engineering + `Step 1B` Domain Attribute Breakdown + Track B targeted niche/domain/theme skills closely matched to the user's specific requirements.
+- **Global & Built-In Reuse First:** Before proposing downloads, check already-installed Global / Built-in skills (and relevant slash commands when task scale fits) and surface **1–3 high-leverage ready-to-use skills** (zero install) that optimize this project.
+- **Broad / Generic Prompts (`Core Quality Mode`):** Alongside ready-to-use global/built-in skills, always propose **1–3 core project-quality external gap skills** matching the project type & stack (e.g., UI/UX design skills such as `frontend-design` for UI apps, plus security, architecture, or testing improvements — declarative Markdown-only in `Plain` style).
+- **Detailed Specs, Themes, or Specialized Domains (`Detailed Dual-Track Mode`):** Run full tailored Discovery — ready-to-use global/built-in picks + Track A core engineering + `Step 1B` Domain Attribute Breakdown + Track B targeted niche/domain/theme skills closely matched to the user's specific requirements.
 
 Execute:
 
@@ -174,10 +175,10 @@ Render the Beat 1 approval message cleanly in the **user's language** so the mos
 - Present a **30-Second Plain Summary** structured visually:
   1. **Scope Table (2 columns):** `In v1 (What you will see & do)` | `Intentionally NOT in v1` (3–5 crisp everyday rows).
   2. **3-Step Plain Roadmap:** 1 everyday line per step (e.g., *Build preview → Wire real logic → Auto-test before handover*), plus plain-language `Run Settings` (`Verification Profile`, `UI Preview Checkpoint`).
-  3. **Recommended Skills / Add-ons (Right Above Action Menu):** 1–3 compact plain-language bullets (declarative Markdown-only by default, with any safety flags visible).
+  3. **Skills to Optimize This Project (Right Above Action Menu):** Clearly separate **Ready on Machine (Global / Built-in — zero install, max 2–3)** from **Optional External Skills (1–3 declarative Markdown-only bullets with any safety flags visible)**.
   4. **Quick Scope Check & Numbered Bottom Action Menu:** Invite the user to call out any single item under *"Intentionally NOT in v1"* they actually need now, followed immediately at the very bottom by a clear numbered menu (and use host interactive pickers like `ask_question` for compact choices when available):
-     - `1.` Approve & start now (skip optional installs)
-     - `2.` Approve + install recommended skill(s) (e.g. `#1`, `#2`) *(or, in `Quick Preview` if Discovery was skipped: suggest add-ons first)*
+     - `1.` Approve & start now (use ready-on-machine skills, skip external installs)
+     - `2.` Approve + install recommended external skill(s) (e.g. `#1`, `#2`) *(or, in `Quick Preview` if Discovery was skipped: suggest add-ons first)*
      - `3.` Adjust scope / settings (state what to change)
 
 **In `Technical` style:** Open with the **30-Second Plain Summary**, then concisely link/summarize the Implementation Plan, `ACCEPTANCE.md`, and the 7-column Dual-Track Discovery table directly above the 1-reply numbered approval menu.

@@ -16,6 +16,7 @@ Use this reference during **Beat 2** immediately after the user approves the Imp
    - **Mid-Run Resume Rule:** If context compacts or a session is interrupted mid-Beat 2, read `ACCEPTANCE.md` first and continue directly from the recorded milestone and remaining round budget without restarting Beat 1.
 4. **Git Checkpoint Hygiene (When `.git` Exists):** Record the baseline `HEAD` SHA/branch before making edits, avoid touching unrelated dirty user files, and **never** run `git reset --hard` over pre-existing uncommitted user work. After each green milestone or tier, record a clean checkpoint (an isolated branch commit if appropriate, or an exact touched-file baseline) so failed experimental repair rounds revert cleanly via Git rather than error-prone manual deletion.
 5. **Zero micromanagement:** Proceed through scaffolding, dependency install, coding, tests, verification, and bounded repair without asking intermediate questions. Interrupt the user ONLY for mandatory **Safety Guardrails** or **Rule 4 architectural deviations** (`GUARDRAIL_HIT`).
+6. **On-Demand Global / Built-In Skill Optimization:** Whenever a concrete Beat 2 need matches an already-installed global or built-in skill (e.g., `context7-mcp` for live framework docs, `systematic-debugging` during hard repair rounds, `a11y-debugging`/`chrome-devtools` for Web UI audits, `archify` for requested diagrams), read and apply it directly (read-only, zero global config changes) under **Orchestrator Precedence**. Mention a relevant user slash command (e.g., `/compact` on very long sessions) only when genuinely helpful.
 
 ---
 
@@ -193,9 +194,9 @@ Include these sections concisely in the user's language *(in `Plain` style, lead
 4. **Deferred `SHOULD` Items (if any):** Explicitly list anything optional left out.
 5. **Layer 3 — `Human Check` (For User Review):** Present the unchecked subjective items cleanly so the user can inspect UI/UX/copy/domain feel.
 6. **Product Usage Guide (How to Open & Use):** Exact start/open step (e.g., double-click `index.html`/`start.bat` or copy-paste command), a concise **3–5 step everyday usage guide** covering the primary workflows and where data is saved, plus a clickable link to `ACCEPTANCE.md`.
-7. **Next-Step Proposals & Evolution Directions (Opt-In for Mode C):**
-   - **If any Beat 1 proposals remain unapproved/deferred** (deferred `SHOULD` items, unchosen Domain Engineering Upgrades, skipped add-on skills, or v2 `Out of Scope` candidates): list the **top 2–4 remaining items** as numbered options and ask if the user wants to add any of them now via **Mode C — Fast Iterate**.
-   - **If all Beat 1 proposals were already approved and shipped:** generate **2–3 fresh, high-value proposals & next-stage product directions** tailored to the finished app (numbered options) so the user can pick `#1`/`#2` to keep evolving — or stop here if satisfied. Never start implementing follow-up proposals without user confirmation.
+7. **Next-Step Proposals & Evolution Directions (Opt-In for Mode C / v2):**
+   - **Unapproved / Deferred from v1 (Always Check `Out of Scope` Explicitly):** List any remaining unapproved Beat 1 proposals (deferred `SHOULD` items, unchosen Domain Engineering Upgrades, skipped add-on skills) **AND explicitly include 1–2 practical deferred `Out of Scope` (v1) items** (clearly tagging larger architectural v2 upgrades that would require Rule 4 approval, such as cloud sync/auth, separately from quick local `Mode C` additions).
+   - **Fresh Next-Stage Evolution Directions (When all quick v1 proposals/upgrades were already approved & shipped):** In addition to surfacing relevant deferred `Out of Scope` v2 paths, generate **2–3 fresh, high-value proposals** tailored to the finished app as numbered options so the user can pick `#1`/`#2` to keep evolving — or stop here if satisfied. Never start implementing follow-up proposals without user confirmation.
 
 ### When `PREVIEW_READY` (`Quick Preview` Profile)
 Include these sections concisely in the user's language:

@@ -56,15 +56,18 @@ If the request has no distinctive niche, theme, or specialized domain requiremen
 
 ---
 
-## Step 2 — Coverage Audit (Anti-Redundancy & Token Budget)
+## Step 2 — Local, Global & Built-In Skill Audit (Reuse First)
 
-Before searching externally, audit what is **already available**:
+Before searching externally, inspect what is **already available on the machine** (read-only — NEVER modify global config):
 - Workspace-local skills under `<project>/.agents/skills/`.
-- Installed machine/built-in skills, plugins, and active MCP servers.
+- **Global, plugin, and built-in skills** visible in the host runtime's `<skills>` list or standard global roots (`~/.agents/skills/`, `~/.gemini/config/skills/`, `~/.gemini/config/plugins/*/skills/`, `~/.gemini/antigravity/builtin/skills/`) plus active MCP servers.
+- **Built-in slash commands** (e.g., `/grill-me`, `/compact`, `/goal`, `/boost`, `/teamwork`, `/browser`, `/schedule`) that the user can invoke only when genuinely helpful for the project's scale or workflow.
 - **`verified-vibe-coding` itself**, which already covers the core SDD/contract/bounded-loop baseline of `Workflow & Testing` and the Progressive Disclosure baseline of `Token & Context Efficiency`.
 
+Select **only the 1–3 highest-leverage already-installed global/built-in skills** that directly optimize this specific project (do NOT dump the whole global catalog — e.g., `a11y-debugging` / `chrome-devtools` for Web UIs, `context7-mcp` for third-party frameworks, `systematic-debugging` / `test-driven-development` for complex logic, `archify` for architecture diagrams, `automation` for scheduled jobs) and at most **1–2 relevant slash commands** only when the task scale warrants it (e.g., `/grill-me` for very ambiguous large specs, `/compact` for long builds, `/boost` or `/teamwork` for multi-module systems).
+
 Audit every active **Track A** pillar and every derived domain attribute from **Step 1B** (`Track B`):
-- **`Covered` (`In Scope — Covered` for Step 1B attributes):** Already adequately handled by the chosen stack, an existing tool, or a Track A add-on — record which tool(s) cover it. Avoid suggesting redundant add-ons unless a concrete, high-impact sub-gap remains (e.g., browser E2E testing or framework-specific security auditing).
+- **`Covered` (`In Scope — Covered` for Step 1B attributes):** Already handled by an installed global/built-in skill, workspace skill, or stack — surface high-leverage installed skills as **`Ready on Machine (Zero Install)`** so the user knows they will be leveraged, and skip redundant external downloads unless a concrete sub-gap remains (e.g., `frontend-design` aesthetic guidance when only technical a11y tools are installed).
 - **`Gap` (`In Scope — Gap` for Step 1B attributes):** No existing tool covers the project's concrete need — eligible for Step 3 lookup.
 - **`Out of Scope (v1)` (Step 1B attributes only):** Deferred from v1 — **never** search or recommend add-ons for it; keep it strictly for summary visibility.
 
@@ -103,9 +106,10 @@ Search **only** for the **top 2–3 highest-leverage `In Scope — Gap` domain a
 Place the output **immediately above the bottom numbered approval menu** inside the **same single Beat 1 approval message** (zero extra turns, never buried inside a settings line above a long plan). Translate prose to the **user's language**, preserving exact names, types, URLs, flags, and paths.
 
 ### `Plain`-Style Compact Output (Auto-Selected for Broad / Non-Technical Prompts)
-When operating in `Plain` communication style (and the user did not ask for the full matrix), skip the 7-column table and present at most the **top 3 highest-impact add-ons** as concise plain-language bullets:
-- **Declarative-only default in `Plain` style:** Recommend pure Markdown/instruction skills only and exclude candidates bundling executable scripts/hooks (`Manual Review Required`) unless the user explicitly asks for tooling/scripts.
-- `#N <name> (<Skill | Plugin/MCP>) — <1 everyday benefit> [Flags: <Niche / Low-Star, Manual Review Required, Unverified if applicable>]`
+When operating in `Plain` communication style (and the user did not ask for the full matrix), skip the 7-column table and group recommendations cleanly into at most **2 short blocks**:
+- **Ready on Machine (Global / Built-in — Zero Install, max 2–3):** `<name> — <1 everyday benefit>` (plus at most 1 helpful slash command tip *only* if the project size genuinely warrants it; never spam unrelated global skills).
+- **Optional External Skills (max 1–3, Declarative-only default in `Plain` style):** Recommend pure Markdown/instruction skills only and exclude candidates bundling executable scripts/hooks (`Manual Review Required`) unless the user explicitly asks for tooling/scripts:
+  - `#N <name> (<Skill | Plugin/MCP>) — <1 everyday benefit> [Flags: <Niche / Low-Star, Manual Review Required, Unverified if applicable>]`
 - Keep **all** mandatory trust/safety flags visible — never hide `Niche / Low-Star`, `Manual Review Required`, or `Unverified` warnings — and still include the Token Budget note and 1-reply approval examples.
 
 For `Technical` style (or when the user asks for full details), use the full summary and 7-column table below:
@@ -148,7 +152,8 @@ Do **not** write production code or perform any installation until the user expl
 - **Workspace-scoped by default:** Install approved standalone Markdown `Skill` packages strictly into `<project>/.agents/skills/<skill-name>/`. NEVER write to or modify global configuration (`~/.gemini/config/`) unless the user explicitly requests global installation.
 - **Inspect before activation:** Perform **Pre-Activation Content Inspection** on approved third-party skill files (mandatory for all `Niche / Low-Star` skills) before applying them or referencing any script. Never execute untrusted scripts or hooks flagged `Manual Review Required`.
 - **Activation entering Beat 2:**
-  - **Pure Markdown `Skill`:** After approved workspace installation into `<project>/.agents/skills/<skill-name>/` and passing content inspection, apply its domain guidance immediately upon entering Beat 2.
+  - **Already-Installed Global / Built-in `Skill`:** Requires zero installation and zero global config edits — read its `SKILL.md` and apply its guidance directly in Beat 2 (either upfront when approved or on-demand when a matching need arises, such as `context7-mcp` for library docs, `systematic-debugging` for tough bugs, or `a11y-debugging` / `chrome-devtools` for Web UI checks), strictly under **Orchestrator Precedence**.
+  - **External Pure Markdown `Skill`:** After approved workspace installation into `<project>/.agents/skills/<skill-name>/` and passing content inspection, apply its domain guidance immediately upon entering Beat 2.
   - **`Plugin` / `MCP` server:** Provide the official Marketplace install card or explicit workspace configuration steps for user action. If the Plugin/MCP requires reloading the session or signing in before its tools appear, notify the user clearly and wait for reload/authentication before relying on it in Beat 2. Never assume an unloaded Plugin/MCP is active.
 
 ---
