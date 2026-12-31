@@ -16,7 +16,7 @@
 1. **No fake passes:** Never delete, skip, `.only`, comment out, or weaken existing tests/assertions just to make a gate pass, and never write hardcoded stubs, canned return values, or unwired placeholder logic solely to satisfy a test.
 2. **Evidence required:** Only mark an item `PASS` after actually running its command in the current state of the repo and capturing the result. Output from before the latest code edit is stale and invalid — apply `IDENTIFY → RUN → READ → VERIFY → CLAIM` fresh after final edits.
 3. **Hard stop:** If a single failure or `AC-XXX` fails after **5 distinct-hypothesis repair rounds**, or if total repair rounds across the session reach **15**, stop editing that path and escalate it to `impossible.md`.
-4. **Guardrails:** Request explicit user approval before bulk file deletion, global environment/system changes, handling real secrets/production data, paid API calls, or deployment.
+4. **Guardrails:** Request explicit user approval before bulk file deletion, global environment/system changes, handling real secrets/production data, paid API calls, deployment, or architectural deviations from the approved plan (Rule 4).
 5. **Human Check boundary:** Never auto-check items in Layer 3 (`Human Check`). Leave them for user review.
 
 ---
@@ -31,7 +31,20 @@
   - `<explicit exclusion 1>`
   - `<explicit exclusion 2>`
 - **Key Environment Constraints:** `<OS, Node/Python version, local-only vs external DB, no-paid-API rules, etc.>`
+- **Governance / Rules Detected:** `<AGENTS.md / CLAUDE.md / CONSTITUTION.md / None>`
 - **Baseline Status (Brownfield only):** `<N/A (Greenfield) | existing build/test baseline before edits>`
+- **Brownfield Context Map (Brownfield only):** `<N/A (Greenfield) | directory pattern; core libs to reuse; error/style conventions; touch vs. do-not-touch boundaries>`
+
+---
+
+## Live Execution State (Disk-Backed)
+
+> Updated after each milestone and each repair round so Beat 2 survives context compaction or session interruption.
+
+- **Active Milestone / Tier:** `Not Started`
+- **Session Repair Rounds Used:** `0 / 15`
+- **Last Clean Git Checkpoint:** `<N/A | commit SHA / branch>`
+- **Per-Issue Round Counters:** `<None yet | e.g., AC-001: 1/5, GATE-05: 2/5>`
 
 ---
 
@@ -79,7 +92,7 @@ Run applicable gates strictly in tier order (`Static → Logic → Runtime`) on 
 | `GATE-04` | Static | Lint / Format check | `<lint command or N/A>` | Exit code `0`, zero blocking errors | `PENDING` | — |
 | `GATE-05` | Logic | Unit Tests | `<unit test command>` | Exit code `0`, all required tests pass | `PENDING` | — |
 | `GATE-06` | Logic | Integration / E2E Tests | `<integration/e2e command or N/A>` | Exit code `0`, covers all `MUST` ACs | `PENDING` | — |
-| `GATE-07` | Runtime | Smoke Test (Real Run) | `<start app / curl / CLI run command>` | Starts cleanly, primary flow responds as expected, clean shutdown | `PENDING` | — |
+| `GATE-07` | Runtime | Smoke Test (Real Run) | `<browser check / start app / curl / CLI run command>` | Web UI: Browser-First (HTTP 200, 0 `console.error`/`pageerror`, primary DOM flow verified; document if HTTP fallback). Non-UI: starts cleanly, primary flow responds, clean shutdown | `PENDING` | — |
 
 ---
 
@@ -102,6 +115,7 @@ The autonomous loop may declare **DONE** if and only if:
 - [ ] Every `MUST` criterion in Layer 1 is `PASS` (any unfinished `SHOULD` item is explicitly noted as deferred or logged in `impossible.md`).
 - [ ] Every applicable gate in Layer 2 is `PASS` with recorded command output from the latest code state.
 - [ ] Goal-backward wiring verified: every `MUST` flow executes real end-to-end logic with no `TODO`, `NotImplemented`, or hardcoded stubs.
+- [ ] Vibe Security Baseline audit passed (secrets/env hygiene, input validation, auth boundaries if applicable, no raw error leakage, no stray debug routes).
 - [ ] No unresolved blockers remain in `impossible.md` (otherwise final status is `BLOCKED`).
 - [ ] Layer 3 items are listed cleanly for the user's manual inspection.
 - [ ] No temporary debug files, broken mocks, or skipped tests were left behind.

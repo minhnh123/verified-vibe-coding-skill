@@ -15,11 +15,17 @@ Inspect the workspace silently before writing the interview message:
    - Go / Rust: `go.mod`, `Cargo.toml`
    - Mobile: `pubspec.yaml` (Flutter), `app.json` / `expo` deps (React Native)
    - Task runners & CI: `Makefile`, `justfile`, `.github/workflows/*.yml`
+   - Project governance & agent instruction files: `AGENTS.md`, `CLAUDE.md`, `CONSTITUTION.md` *(treat non-conflicting repository rules inside these files as baseline project conventions alongside `ACCEPTANCE.md`; `verified-vibe-coding` safety, anti-cheat, and verification rules retain Orchestrator Precedence)*
 3. Classify the project mode:
    - **`Greenfield`:** Empty directory or no application manifest yet.
    - **`Brownfield`:** Existing source code and manifests detected.
 4. For **`Brownfield`** projects:
    - Record the existing stack, package manager, scripts, and test runner.
+   - Produce a **4-Line Brownfield Context Map** (captured concisely in `0. Scope & Constraints` of `ACCEPTANCE.md`):
+     1. **Architecture & directory pattern** (e.g., feature folders, layered MVC, monorepo packages).
+     2. **Core libraries & conventions to reuse** (state, validation, ORM/DB, HTTP client, test harness).
+     3. **Error handling & code style conventions** (result wrappers, logging, naming, linting).
+     4. **Touch vs. do-not-touch module boundaries** (safe targets vs. unrelated code to leave intact).
    - If practical, run existing non-destructive checks (or check recent status) so `Baseline Status` in `ACCEPTANCE.md` reflects reality before any edits.
 5. **No redundant questions:** Never ask the user about stack details, runtimes, or conventions already explicitly declared by the repo or the user's opening prompt. Confirm them briefly instead.
 
@@ -37,6 +43,7 @@ Deliver **ONE** structured message in the **user's language** (default **Vietnam
 2. **MVP Scope (`In Scope`)**
    - Propose 2–5 concrete `MUST` user flows derived directly from the user's goal.
    - Optionally suggest 1–2 `SHOULD` enhancements that can be deferred if blocked.
+   - For extremely broad or ambiguous prompts, you may offer 2 crisp scope tiers (**Minimal Core `(Recommended)`** vs. **Expanded v1**) selectable in one word inside the same turn.
 3. **Environment & Operational Constraints**
    - Target OS and runtime versions, local-only vs external services, no-paid-API rule, auth/no-auth for v1, offline requirements, and target language for UI/CLI copy.
 4. **Explicit Exclusions (`Out of Scope`)**
@@ -97,7 +104,8 @@ After the user responds to the interview, produce both artifacts in English:
 1. **Concise Implementation Plan** (architecture/file layout, ordered milestones, key risks/assumptions).
 2. **`ACCEPTANCE.md` at the project root** (copied from [ACCEPTANCE.md template](../templates/ACCEPTANCE.md), `Status: DRAFT`):
    - Fill every header field (`Project`, `Mode`, `User Language`, `Stack`, `Last Updated`). Keep `Max Repair Rounds per Issue: 5` and `Max Repair Rounds per Session: 15`.
-   - Write `0. Scope & Constraints`, including `Baseline Status` for Brownfield repos.
+   - Write `0. Scope & Constraints`, including `Governance / Rules Detected` (`AGENTS.md`, `CLAUDE.md`, `CONSTITUTION.md`, or `None`), plus `Baseline Status` and the 4-line `Brownfield Context Map` for Brownfield repos.
+   - Initialize `Live Execution State (Disk-Backed)` (`Active Milestone / Tier: Not Started`, `Session Repair Rounds Used: 0 / 15`, `Last Clean Git Checkpoint`, `Per-Issue Round Counters`).
    - Author **Layer 1 (`Given–When–Then`)**:
      - Cover every `MUST` flow with a crisp `AC-001`, `AC-002`, ... scenario.
      - Translate every user-accepted **Domain Engineering Upgrade** from Step 1 into at least one concrete `AC-XXX` scenario and linked automated check (never leave accepted upgrades as informal prose).
@@ -133,6 +141,7 @@ Before presenting Beat 1 output to the user, verify:
 - [ ] Every `MUST` AC has an observable `Then`, an edge case, and a concrete `Linked Check`.
 - [ ] Every user-accepted **Domain Engineering Upgrade** from Step 1 is translated into a concrete, verifiable requirement (`AC-XXX` / `GATE-XX`) in `ACCEPTANCE.md` and passed into `Domain Attribute Breakdown` without duplicating add-ons.
 - [ ] Every row in Layer 2 has an exact command or `N/A` + reason.
+- [ ] **Cross-Artifact Traceability Check:** 100% of `MUST` `AC-XXX` scenarios and accepted `Domain Engineering Upgrades` appear in both the Implementation Plan and Layer 1/Layer 2 (`Linked Check`), with zero conflicts against `Out of Scope` or detected `AGENTS.md`/`CLAUDE.md`/`CONSTITUTION.md` rules.
 - [ ] `Out of Scope` exclusions and Safety Guardrails are clearly recorded.
 - [ ] `Project Type + Stack → Domain Attribute Breakdown → Dual-Track Add-on Matrix` completed (5–8 attributes tagged; Compact Domain Attribute Summary shown above table; Track A strict max 4 + Track B top 2–3 `In Scope — Gap` attributes with traceability & `Niche / Low-Star` flags; Token Budget note included; zero fabrication and zero unauthorized installs).
 - [ ] All Layer 3 checkboxes are unchecked (`[ ]`).

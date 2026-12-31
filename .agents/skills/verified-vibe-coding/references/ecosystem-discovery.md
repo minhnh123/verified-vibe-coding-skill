@@ -50,21 +50,6 @@ Inspect the **user's initial project prompt** (plus any style, aesthetic, or dom
 
 If the request has no distinctive niche, theme, or specialized domain requirement, record **`None`** and skip Track B entirely (unless `Step 1B` surfaces high-leverage `In Scope — Gap` domain attributes inherent to the product category).
 
-### Step 1B — Domain Attribute Breakdown (Project-Type Decomposition)
-
-Before running Track B discovery, decompose the project's **specific domain / product category** into **5–8 core domain attributes** — explicitly surfacing critical attributes implied by the project type even when the user did not spell them out in the initial prompt.
-
-- **Dynamic Decomposition Examples** *(illustrative only — always derive attributes tailored to the user's actual project)*:
-  - **Game (2D / 3D):** Core Loop & Physics/Collision, Visuals/Sprites/Tilemap/Animation, Audio (SFX/BGM), Level/World Design, UI/HUD & Controls, Save/Progression/Economy, Shaders/VFX, Multiplayer/Netcode.
-  - **E-commerce / Booking / Transactional App:** Domain Data Integrity/Concurrency, Search & Filtering, Cart/Checkout or Scheduling Flow, Pricing/Rules Engine, Notifications/Webhooks, Role-Based Access, Audit/Reporting.
-  - **AI / Automation / CLI Tool:** Workflow/Pipeline Orchestration, Retry/Timeout & Failure Handling, Evaluation/Guardrails, Context/Token Cost Control, Structured Logging/Observability, Local Config/State Persistence.
-  - **Content / Editorial / Niche Theme Site:** Visual Aesthetic & Typography, Information Architecture, Search/Taxonomy, Media/Asset Optimization, Interactive States, Accessibility & Localization.
-- **Tag Every Derived Attribute:**
-  - `In Scope — Gap`: Needed for this MVP and not covered by existing tools or Track A; eligible for Track B lookup.
-  - `In Scope — Covered`: Already addressed by the chosen stack, installed workspace skills, or a Track A add-on.
-  - `Out of Scope (v1)`: Common for this domain but deferred from v1 — do **not** search or recommend add-ons for it, only note it for visibility so the user can opt in if needed.
-- **Anti-Bloat & Token-Budget Rule:** Breaking down 5–8 attributes is for **architectural visibility and sharper discovery**, NOT a license to install 5–8 add-ons. Select only the **top 2–3 highest-leverage `In Scope — Gap` attributes** for Track B add-on recommendations (prioritizing attributes where specialized guidance prevents costly rework), while keeping total suggested installs concise and advising the user to enable **2–4 add-ons total** across Track A + Track B.
-
 ---
 
 ## Step 2 — Coverage Audit (Anti-Redundancy & Token Budget)

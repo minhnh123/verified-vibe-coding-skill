@@ -12,10 +12,10 @@ Use this reference during **Beat 2** immediately after the user approves the Imp
 2. Update `ACCEPTANCE.md`:
    - `Status: DRAFT` → `APPROVED` → `IN_PROGRESS`.
    - Record today's date in `Last Updated`.
-3. Initialize two explicit repair counters in your working notes (reset only when a new user-approved run begins):
-   - `issue_rounds[id] = 0` for each `AC-XXX` or `GATE-XX` (hard cap: **5**).
-   - `session_total_rounds = 0` across the entire autonomous session (hard cap: **15**).
-4. **Zero micromanagement:** Proceed through scaffolding, dependency install, coding, tests, verification, and bounded repair without asking intermediate questions. Interrupt the user ONLY for mandatory **Safety Guardrails** (`GUARDRAIL_HIT`).
+3. **Disk-Backed State (`ACCEPTANCE.md`):** Persist `Active Milestone / Tier`, `Session Repair Rounds Used` (hard cap: **15**), `Per-Issue Round Counters` (hard cap: **5** per `AC-XXX`/`GATE-XX`), and `Last Clean Git Checkpoint` directly inside `ACCEPTANCE.md` (`## Live Execution State`) after each milestone and after each repair round — never rely on ephemeral chat notes alone.
+   - **Mid-Run Resume Rule:** If context compacts or a session is interrupted mid-Beat 2, read `ACCEPTANCE.md` first and continue directly from the recorded milestone and remaining round budget without restarting Beat 1.
+4. **Git Checkpoint Hygiene (When `.git` Exists):** Record the baseline `HEAD` SHA/branch before making edits, avoid touching unrelated dirty user files, and **never** run `git reset --hard` over pre-existing uncommitted user work. After each green milestone or tier, record a clean checkpoint (an isolated branch commit if appropriate, or an exact touched-file baseline) so failed experimental repair rounds revert cleanly via Git rather than error-prone manual deletion.
+5. **Zero micromanagement:** Proceed through scaffolding, dependency install, coding, tests, verification, and bounded repair without asking intermediate questions. Interrupt the user ONLY for mandatory **Safety Guardrails** or **Rule 4 architectural deviations** (`GUARDRAIL_HIT`).
 
 ---
 
@@ -28,6 +28,15 @@ Use this reference during **Beat 2** immediately after the user approves the Imp
    - Pair every `MUST` scenario in Layer 1 with automated unit/integration tests covering its `Given–When–Then` contract **and** its declared `Edge Case`.
    - Keep changes strictly inside `In Scope` — do not build items listed in `Out of Scope`.
    - In `Brownfield` projects, keep unrelated existing modules untouched and preserve existing passing tests.
+
+### Executor Deviation Rules (Rules 1–4)
+
+| Rule | Trigger / Scope | Action |
+| --- | --- | --- |
+| **Rule 1 — Inline Bug Fix** | Syntax, runtime, import, or logic bug in newly written code | Fix inline within the 5/15 repair budget |
+| **Rule 2 — Missing Critical Hygiene** | Missing input validation, error handling, or baseline security guard | Add inline (keep minimal and scoped) |
+| **Rule 3 — Minor Blocking Fix** | Missing minor dev/type dependency or test fixture tweak inside approved stack | Fix inline and re-verify `GATE-01` |
+| **Rule 4 — Architectural Deviation** | Swapping the approved DB/storage paradigm, replacing the framework, breaking public API/schema contracts, or dropping a `MUST` capability | **STOP immediately** — pause for explicit user approval or escalate (`GUARDRAIL_HIT` / `SPEC_CONFLICT`) |
 
 ---
 
@@ -62,12 +71,12 @@ Each time a gate or `AC-XXX` fails during verification, enter a disciplined repa
 3. **Formulate ONE Distinct Hypothesis:**
    - State a single, specific, falsifiable hypothesis explaining the failure.
    - Compare it against all previous rounds for this issue. **Repeating an earlier hypothesis or making a cosmetic tweak does NOT count as a valid new strategy.**
-   - Increment `issue_rounds[id]` by `1` and `session_total_rounds` by `1`.
+   - Increment `issue_rounds[id]` by `1` and `session_total_rounds` by `1`, and update `ACCEPTANCE.md` (`## Live Execution State`).
 4. **Apply Minimal Targeted Fix:** Edit only the files needed to test that single hypothesis. Do not mix multiple unrelated speculative edits in one round.
 5. **Re-Verify Failing Check + Regression Check:** Run the failing gate/test fresh (plus affected earlier tiers). Read the full outcome and exit code.
 6. **Keep or Revert:**
    - If the check turns green and no earlier gate broke → reset focus to the next failing item (keeping tier order `Static → Logic → Runtime`).
-   - If the fix failed AND broke previously passing gates (or left dead experimental code) → **revert that failed experiment immediately** before starting the next round or escalating.
+   - If the fix failed AND broke previously passing gates (or left dead experimental code) → **revert that failed experiment immediately** (via Git checkpoint restore when `.git` exists, without touching unrelated user changes) before starting the next round or escalating.
 
 ---
 
@@ -78,7 +87,7 @@ Stop retrying and escalate safely when **any** trigger fires:
 | Trigger | Condition | Owner | When to Trigger |
 | --- | --- | --- | --- |
 | `EXTERNAL_BLOCKER` | Missing API key/credential, unreachable DB/network, missing OS tool/emulator, permission error | `HUMAN` | **Immediately at Round 0 or 1** once confirmed — do NOT burn rounds 2–5 |
-| `GUARDRAIL_HIT` | Fixing the issue requires bulk delete, global config change, real secrets/prod data, paid API, or real deployment | `HUMAN` | **Immediately at Round 0 or 1** — pause and request approval or escalate |
+| `GUARDRAIL_HIT` | Fixing the issue requires bulk delete, global config change, real secrets/prod data, paid API, real deployment, or an architectural deviation (Rule 4) | `HUMAN` | **Immediately at Round 0 or 1** — pause and request approval or escalate |
 | `SPEC_CONFLICT` | Contradictory requirements or impossible combination under the approved stack/constraints | `HUMAN` | **Immediately at Round 0 or 1** once proven |
 | `MAX_ROUNDS_REACHED` | Same `AC-XXX` or `GATE-XX` still fails after **5** distinct-hypothesis rounds | `FUTURE_MODEL` | Immediately after Round 5 fails |
 | `SESSION_CAP_REACHED` | `session_total_rounds` reaches **15** while any `MUST` AC or applicable Layer 2 gate remains failing | `FUTURE_MODEL` | Immediately after Round 15 fails |
@@ -109,6 +118,26 @@ Stop retrying and escalate safely when **any** trigger fires:
 - **NEVER** weaken `tsconfig`, ESLint/Ruff rules, compiler flags, or test assertions just to suppress errors.
 - **NEVER** hardcode canned return values, special-case test inputs, or mock out the core logic under test.
 - **NEVER** auto-check items in Layer 3 (`Human Check`).
+
+### Anti-Rationalization Table
+
+| Common Excuse | Mandatory Rule |
+| --- | --- |
+| *"It's only a 1-line edit — no need to re-run the full gate."* | Invalid. Run the affected gate and required regression tiers freshly after the final edit. |
+| *"This test looks flaky — skip it temporarily to stay green."* | Forbidden. Diagnose the nondeterminism or escalate; never skip, `.only`, or delete tests. |
+| *"Installing the approved DB driver failed — swap to JSON/in-memory to finish faster."* | **Rule 4 violation.** Pause for approval or escalate instead of silently changing architecture. |
+| *"The dev server returned HTTP 200, so the SPA works."* | Insufficient for Web UIs. Use Browser-First `GATE-07` (0 `console.error`/`pageerror`) or explicitly document fallback limits. |
+| *"Add `@ts-ignore` / `eslint-disable` / `any` to clear the strict check."* | Forbidden to mask real errors. Fix the underlying type/lint issue without weakening configs. |
+| *"Round 5 almost worked — try one quick tweak (Round 6)."* | Hard cap violation. Revert broken experiment, write `impossible.md`, and halt safely. |
+
+### Vibe Security Baseline Audit
+
+Before declaring `PASSED`, scan touched code paths against these 5 checks *(mark inapplicable items `N/A` for pure offline/local CLI scripts)*:
+1. **Secrets & Env Hygiene:** No hardcoded keys/tokens; `.env*` files are gitignored and untracked; no server secrets exposed under client prefixes (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`).
+2. **Input Validation & Injection Safety:** Validate `POST`/`PUT`/`PATCH` payloads and dynamic sort/filter parameters; use parameterized queries only; no `eval` / `new Function` on untrusted input.
+3. **Auth & Data Access Boundaries:** Protected endpoints enforce auth/authz checks; no permissive BaaS catch-all policies (e.g., `USING (true)` on sensitive tables) when auth or BaaS is in scope.
+4. **Error & Log Hygiene:** No raw stack traces, internal SQL errors, or secrets returned in HTTP/API responses.
+5. **Attack Surface Cleanup:** No stray debug endpoints, auth-bypass flags, or dead routes left active.
 
 ### Goal-Backward Wiring Audit (Before Final Sign-Off)
 Work backwards from every `MUST` scenario in `ACCEPTANCE.md`:

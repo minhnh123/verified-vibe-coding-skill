@@ -14,7 +14,7 @@ Log an entry and **STOP retrying that issue** if any trigger applies:
 1. **`MAX_ROUNDS_REACHED`:** 5 distinct-hypothesis repair rounds failed on the same `AC-XXX` or `GATE-XX`.
 2. **`EXTERNAL_BLOCKER`:** Missing API key, credentials, database access, OS permission, network restriction, or unavailable third-party service.
 3. **`SPEC_CONFLICT`:** Two requirements contradict each other, or the spec is impossible under the chosen stack/constraints.
-4. **`GUARDRAIL_HIT`:** Fixing the issue requires an action needing human approval (bulk delete, global system config, production data, paid service, deployment).
+4. **`GUARDRAIL_HIT`:** Fixing the issue requires an action needing human approval (bulk delete, global system config, production data, paid service, deployment, architectural deviation (Rule 4)).
 5. **`SESSION_CAP_REACHED`:** Total repair rounds across the autonomous session reached **15** (prevents runaway thrashing across multiple issues).
 
 ### Owner Assignment Rule (`FUTURE_MODEL` vs. `HUMAN`)

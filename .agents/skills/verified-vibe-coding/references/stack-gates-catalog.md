@@ -30,7 +30,7 @@ Gates run strictly in tier order: **Static (`GATE-01`..`GATE-04`) → Logic (`GA
 | `GATE-04` | Static | `npm run lint` (ESLint / Biome) | Fail on errors; avoid silencing rules |
 | `GATE-05` | Logic | `npx vitest run` / `npm test -- --watchAll=false` | Non-interactive mode required (never watch mode) |
 | `GATE-06` | Logic | `npx playwright test` / integration test script | `N/A` only if MVP has no browser/API integration layer and reason is recorded |
-| `GATE-07` | Runtime | Self-contained start → HTTP/flow probe → clean stop | Verify HTTP 200 and primary rendered/API output |
+| `GATE-07` | Runtime | **Browser-Verified Runtime** (preferred: headless Playwright / browser tool) or HTTP fallback | Prefer browser check asserting HTTP 200, 0 `console.error`, 0 uncaught `pageerror`, 0 unexpected 4xx/5xx network errors, primary UI rendered, and `AC-001` flow works. HTTP-only probe is fallback-only for SPAs because `index.html` can return HTTP 200 while JS crashes to a blank screen. |
 
 ### Backend API (Node/TS, Python FastAPI/Flask/Django, Go, Rust)
 
@@ -93,6 +93,9 @@ Gates run strictly in tier order: **Static (`GATE-01`..`GATE-04`) → Logic (`GA
 4. **Verify both happy path and failure path:**
    - Primary input succeeds (exit code `0` / HTTP `2xx` + expected payload).
    - Invalid input fails cleanly (non-zero exit / HTTP `4xx` + readable error, no unhandled stack crash).
+5. **Browser-First Policy for Web UIs:**
+   - For Web Apps / SPAs, prioritize headless browser verification (Playwright, built-in browser subagent, or DevTools) checking DOM render, zero `console.error` / uncaught `pageerror`, zero unexpected 4xx/5xx network errors, and the primary `AC-001` user flow.
+   - Fall back to an HTTP/HTML probe **only** when no headless browser or browser tool is available locally — record that limitation explicitly in `ACCEPTANCE.md` (`Evidence`) and flag live visual/runtime confirmation inside Layer 3 (`Human Check`).
 
 ---
 

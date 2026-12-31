@@ -1,6 +1,6 @@
-# Verified Vibe Coding (`v1.0.2`)
+# Verified Vibe Coding (`v1.1.0`)
 
-![Version](https://img.shields.io/badge/version-v1.0.2-2563eb)
+![Version](https://img.shields.io/badge/version-v1.1.0-2563eb)
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
 ![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
@@ -17,7 +17,7 @@ Unstructured AI coding loops often drift out of scope, skip tests, weaken assert
 - **One interview, one approval, then hands-off execution** — minimal friction for MVPs and multi-file features.
 - **Evidence before claims** — every `PASS` requires fresh command output on the final code state (`IDENTIFY → RUN → READ → VERIFY → CLAIM`).
 - **Hard failure boundaries** — stops cleanly with a structured handoff packet instead of looping endlessly or breaking passing code.
-- **Token-lean by design** — uses Antigravity **Progressive Disclosure** so only lightweight YAML metadata is loaded at startup; references and templates load strictly on demand.
+- **Token-lean by design** — uses Antigravity **Progressive Disclosure** with a concise **trigger-only YAML frontmatter** so idle context stays light and agents read the full workflow instead of taking description shortcuts.
 
 ---
 
@@ -25,17 +25,18 @@ Unstructured AI coding loops often drift out of scope, skip tests, weaken assert
 
 ### 1. Two-Beat Lifecycle
 - **Beat 1 — Kickoff, Contract & Single Approval:**
-  1. Silently scans the workspace (`Greenfield` vs. `Brownfield`) to detect existing manifests, scripts, and tests without asking redundant questions.
-  2. Runs **one compact interview** covering Stack & Runtime, MVP Scope (`In Scope`), Environment Constraints, and Explicit Exclusions (`Out of Scope`) — with `(Recommended)` defaults and a one-reply fast-forward option. When the initial prompt is broad or non-technical, it also folds in **3–5 plain-language Domain Engineering Upgrades** (quick `Default` / numbers / `Skip` selection; skipped if already specified) and binds every accepted upgrade directly into verifiable `AC-XXX` / `GATE-XX` requirements in `ACCEPTANCE.md`.
-  3. Drafts a concise Implementation Plan and fills `ACCEPTANCE.md` (`Status: DRAFT`) with zero placeholders.
+  1. Silently scans the workspace (`Greenfield` vs. `Brownfield`) to detect existing manifests, scripts, tests, and governance files (`AGENTS.md`, `CLAUDE.md`, `CONSTITUTION.md`). For Brownfield repos, builds a **4-line Brownfield Context Map** so edits match existing architecture and conventions.
+  2. Runs **one compact interview** covering Stack & Runtime, MVP Scope (`In Scope` — offering 2 crisp scope tiers when extremely broad), Environment Constraints, and Explicit Exclusions (`Out of Scope`) — with `(Recommended)` defaults and a one-reply fast-forward option. When the initial prompt is broad or non-technical, it also folds in **3–5 plain-language Domain Engineering Upgrades** (quick `Default` / numbers / `Skip` selection; skipped if already specified) and binds every accepted upgrade directly into verifiable `AC-XXX` / `GATE-XX` requirements in `ACCEPTANCE.md`.
+  3. Drafts a concise Implementation Plan, initializes **Disk-Backed Execution State** in `ACCEPTANCE.md` (`Status: DRAFT`), and runs a **Cross-Artifact Traceability Check** ensuring 100% alignment across Plan, `AC-XXX`, `GATE-XX`, and repo rules.
   4. Runs **Dual-Track Ecosystem Discovery** and appends a compact recommendation matrix directly beneath the Plan.
   5. **Stops once** for explicit user approval before writing production code or installing add-ons.
 - **Beat 2 — Autonomous Build, Verify & Bounded Repair:**
-  1. Transitions `ACCEPTANCE.md` from `DRAFT` → `APPROVED` → `IN_PROGRESS`.
-  2. Installs approved workspace-scoped add-on skills (after safety inspection), implements vertically, and pairs every `MUST` scenario with automated tests.
-  3. Runs Layer 2 gates strictly in order: **`Static → Logic → Runtime`**.
-  4. Self-repairs with distinct root-cause hypotheses under dual hard caps (**5 rounds/issue**, **15 rounds/session**).
-  5. Finishes with an evidence-backed **`PASSED`** report (plus unchecked Layer 3 `Human Check` items) or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
+  1. Transitions `ACCEPTANCE.md` from `DRAFT` → `APPROVED` → `IN_PROGRESS` and records the baseline Git checkpoint when `.git` is present.
+  2. Installs approved workspace-scoped add-on skills (after safety inspection), implements vertically under **Executor Deviation Rules** (Rules 1–3 inline; **Rule 4 architectural deviations pause for approval**), and pairs every `MUST` scenario with automated tests.
+  3. Persists active milestone, clean Git checkpoint, and round counters directly in `ACCEPTANCE.md` (**Disk-Backed State**) so Beat 2 resumes cleanly after context compaction or interruption.
+  4. Runs Layer 2 gates strictly in order: **`Static → Logic → Runtime`** (**Browser-First `GATE-07`** for Web UIs asserting 0 `console.error`/`pageerror`), enforces an **Anti-Rationalization Table**, and runs the **Vibe Security Baseline** audit before sign-off.
+  5. Self-repairs with distinct root-cause hypotheses under dual hard caps (**5 rounds/issue**, **15 rounds/session**) with clean Git-assisted rollback on failed experiments.
+  6. Finishes with an evidence-backed **`PASSED`** report (plus unchecked Layer 3 `Human Check` items) or halts cleanly with a **`BLOCKED`** report pointing to `impossible.md`.
 
 ### 2. Three-Layer Verification Contract (`ACCEPTANCE.md`)
 - **Layer 1 — Behavioral Scenarios (`Given–When–Then`):** Observable user flows (`AC-001`, `AC-002`, ...) with `MUST`/`SHOULD` priority, edge cases, and linked checks.
@@ -103,17 +104,17 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 
 | File | Loaded When | Purpose |
 | --- | --- | --- |
-| [SKILL.md](./.agents/skills/verified-vibe-coding/SKILL.md) | On skill activation | Frontmatter, two-beat state machine, language policy, safety guardrails |
-| [kickoff-interview.md](./.agents/skills/verified-vibe-coding/references/kickoff-interview.md) | Beat 1 | Silent repo scan, single-turn interview, optional Domain Engineering Upgrades, smart defaults matrix |
-| [stack-gates-catalog.md](./.agents/skills/verified-vibe-coding/references/stack-gates-catalog.md) | Beat 1 (and Beat 2 if adapting) | Stack-agnostic `GATE-01`..`GATE-07` commands and smoke-test rules |
-| [ACCEPTANCE.md template](./.agents/skills/verified-vibe-coding/templates/ACCEPTANCE.md) | Beat 1 | Copied to project root as the live verification contract |
+| [SKILL.md](./.agents/skills/verified-vibe-coding/SKILL.md) | On skill activation | Trigger-only frontmatter, two-beat state machine, Rule 4 guardrail, language policy |
+| [kickoff-interview.md](./.agents/skills/verified-vibe-coding/references/kickoff-interview.md) | Beat 1 | Silent scan + Brownfield Context Map, governance files (`AGENTS.md`/`CONSTITUTION.md`), single-turn interview, optional Domain Engineering Upgrades, traceability checklist |
+| [stack-gates-catalog.md](./.agents/skills/verified-vibe-coding/references/stack-gates-catalog.md) | Beat 1 (and Beat 2 if adapting) | Stack-agnostic `GATE-01`..`GATE-07` commands and Browser-First Web / smoke-test rules |
+| [ACCEPTANCE.md template](./.agents/skills/verified-vibe-coding/templates/ACCEPTANCE.md) | Beat 1 | Copied to project root as the live verification contract with Disk-Backed Execution State |
 | [ecosystem-discovery.md](./.agents/skills/verified-vibe-coding/references/ecosystem-discovery.md) | Beat 1 (after stack confirmed) | Dual-Track matrix + Domain Attribute Breakdown (Track A max 4 + Track B max 2–3), safety & precedence |
-| [autonomous-loop-protocol.md](./.agents/skills/verified-vibe-coding/references/autonomous-loop-protocol.md) | Beat 2 & Resume Mode | Tiered execution, dual caps, anti-cheat audit, Mode B resume, report formats |
+| [autonomous-loop-protocol.md](./.agents/skills/verified-vibe-coding/references/autonomous-loop-protocol.md) | Beat 2 & Resume Mode | Disk-backed state, Git checkpoints, Deviation Rules 1–4, tiered loop, 5/15 caps, Anti-Rationalization table, Vibe Security Baseline, Mode B resume, reports |
 | [impossible.md template](./.agents/skills/verified-vibe-coding/templates/impossible.md) | Beat 2 (on trigger) & Resume Mode | Structured blocker log with `Owner` routing and handoff snapshot |
 
 ---
 
-## Installation in Antigravity
+## Installation
 
 Clone this repository first:
 
@@ -121,9 +122,11 @@ Clone this repository first:
 git clone https://github.com/minhnh123/verified-vibe-coding-skill.git
 ```
 
-Then choose one of three installation methods:
+### Antigravity Installation
 
-### Option 1 — Global Registration via `skills.json` (Recommended, Zero Duplication)
+Choose one of three installation methods:
+
+#### Option 1 — Global Registration via `skills.json` (Recommended, Zero Duplication)
 Updates pulled into the cloned repository automatically apply to every project.
 
 Create or edit `~/.gemini/config/skills.json` (Windows: `%USERPROFILE%\.gemini\config\skills.json`):
@@ -140,7 +143,7 @@ Create or edit `~/.gemini/config/skills.json` (Windows: `%USERPROFILE%\.gemini\c
 
 *(On macOS/Linux, use an absolute path such as `"/home/you/skills/verified-vibe-coding-repo/.agents/skills"`. Use forward slashes `/` in JSON on Windows.)*
 
-### Option 2 — Global Copy (Machine-Wide Auto-Discovery)
+#### Option 2 — Global Copy (Machine-Wide Auto-Discovery)
 Copy the skill folder directly into `~/.gemini/config/skills/`:
 
 **macOS / Linux:**
@@ -155,8 +158,17 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills" | O
 Copy-Item -Recurse -Force ".\.agents\skills\verified-vibe-coding" "$env:USERPROFILE\.gemini\config\skills\verified-vibe-coding"
 ```
 
-### Option 3 — Per-Project / Team Sharing via VCS
+#### Option 3 — Per-Project / Team Sharing via VCS
 Copy `.agents/skills/verified-vibe-coding` into `<your-project>/.agents/skills/verified-vibe-coding` and commit it. Antigravity auto-discovers workspace skills for everyone who clones the project.
+
+### Cross-Agent Quick Install (Claude Code, Cursor, Codex, Open Agent Skills)
+Because the skill follows the open `SKILL.md` layout, the core Markdown workflow works across other coding agents (Antigravity Marketplace plugin discovery is optional):
+
+```bash
+npx skills add minhnh123/verified-vibe-coding-skill
+```
+
+Or copy `.agents/skills/verified-vibe-coding` manually into your target agent's skills directory (for example `.claude/skills/`, `.cursor/skills/`, or `.codex/skills/`).
 
 ---
 
@@ -224,6 +236,7 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 | Inspect approved workspace-scoped add-on skills | Paid external API calls or billable cloud resources |
 | Revert broken experimental edits during repair rounds | Real deployment, package publishing, or pushing to prod branches |
 | — | Downloading/installing any third-party Skill, Plugin, or MCP server |
+| — | Architectural deviations from approved plan (Rule 4: swapping DB, framework, or public contracts) |
 
 ---
 
@@ -231,6 +244,13 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.1.0`:**
+  - **Trigger-Only Frontmatter & Bugfix:** Shortened `SKILL.md` YAML `description` to prevent the Description Shortcut Trap and reduce idle token cost; removed duplicate `Step 1B` section in `ecosystem-discovery.md`.
+  - **Brownfield Context Map & Governance Awareness:** `Step 0` now detects `AGENTS.md`, `CLAUDE.md`, and `CONSTITUTION.md`, captures a 4-line Brownfield Context Map in `ACCEPTANCE.md`, and verifies alignment via a **Cross-Artifact Traceability Check** before Beat 1 approval.
+  - **Disk-Backed State & Git Checkpoint Rollback:** Persists active milestone, clean Git checkpoint, and `5/15` round counters directly inside `ACCEPTANCE.md` (`## Live Execution State`) so Beat 2 survives context compaction/interruption and reverts failed experiments cleanly.
+  - **Executor Deviation Rules (Rules 1–4) & Anti-Rationalization Table:** Allows inline bug/hygiene/minor blocking fixes while forcing an explicit pause/escalation on **Rule 4 architectural deviations** (swapping DB, framework, or public contracts), backed by a 6-row Anti-Rationalization table.
+  - **Browser-First `GATE-07` & Vibe Security Baseline:** Prioritizes headless browser verification for Web UIs (HTTP 200, 0 `console.error`/`pageerror`, primary DOM flow; documented HTTP fallback) and adds a 5-check **Vibe Security Baseline** audit before sign-off.
+  - **Cross-Agent Docs & Acknowledgements:** Added `npx skills add` cross-agent installation notes and an **Inspirations & Acknowledgements** section.
 - **Release `v1.0.2`:**
   - Added **Domain Engineering Upgrades** (optional jargon-to-feature suggestions) in Beat 1: when a prompt is broad or non-technical, proactively suggests 3–5 plain-language engineering patterns (`Recommended (v1)` / `Optional (v2)`) with a quick `Default` / numbers / `Skip` reply shortcut, skipped automatically for detailed specs.
   - Enforced mandatory contract binding so every accepted upgrade becomes concrete `AC-XXX` / `GATE-XX` checks in `ACCEPTANCE.md` and feeds into `Domain Attribute Breakdown`.
@@ -242,6 +262,16 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
   - 3-layer `ACCEPTANCE.md` verification contract (`Given–When–Then`, `Static → Logic → Runtime`, `Human Check`).
   - Dual-Track Ecosystem Discovery (Track A strict engineering max 4 + Track B initial-prompt niche/theme max 2 with safety flags and pre-activation inspection).
   - Dual-cap bounded repair (`5` rounds/issue, `15` rounds/session), anti-cheat & goal-backward audits, `impossible.md` `Owner` routing, and **Mode B** Model-to-Future-Model Handoff.
+
+## Inspirations & Acknowledgements
+
+`verified-vibe-coding` synthesizes and adapts practical patterns pioneered by the open-source AI engineering community into a lightweight, two-beat Antigravity workflow:
+
+- **`obra/superpowers`** — root-cause-first debugging, fresh evidence-before-claims discipline, anti-rationalization enforcement, and trigger-only skill metadata.
+- **`gsd-build/get-shit-done` (GSD)** — goal-backward wiring audits, Brownfield codebase mapping, disk-backed state tracking, and executor deviation rules (especially Rule 4 architectural checkpoints).
+- **`github/spec-kit`** — constitution/governance file awareness and cross-artifact traceability checks.
+- **`HermeticOrmus/vibe-proof-skills` & `raroque/vibe-security-skill`** — practical baseline security hygiene checks for AI-generated full-stack apps.
+- **Community `ACCEPTANCE.md` / `IMPOSSIBLE.md` pattern** — formal acceptance contracts and persistent failure logs for future-model handoff.
 
 ## License
 
