@@ -129,6 +129,7 @@ Stop retrying and escalate safely when **any** trigger fires:
 | *"The dev server returned HTTP 200, so the SPA works."* | Insufficient for Web UIs. Use Browser-First `GATE-07` (0 `console.error`/`pageerror`) or explicitly document fallback limits. |
 | *"Add `@ts-ignore` / `eslint-disable` / `any` to clear the strict check."* | Forbidden to mask real errors. Fix the underlying type/lint issue without weakening configs. |
 | *"Round 5 almost worked — try one quick tweak (Round 6)."* | Hard cap violation. Revert broken experiment, write `impossible.md`, and halt safely. |
+| *"The user asked to finish and verify end-to-end in one prompt — skip the Beat 1 approval gate."* | Invalid. Always stop once at the Beat 1 Approval Gate unless the user wrote an explicit opt-out (e.g., `"auto-approve Beat 1"`) or you are in Resume Mode. |
 
 ### Vibe Security Baseline Audit
 

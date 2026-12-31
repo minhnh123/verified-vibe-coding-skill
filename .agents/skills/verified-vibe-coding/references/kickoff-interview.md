@@ -147,4 +147,4 @@ Before presenting Beat 1 output to the user, verify:
 - [ ] All Layer 3 checkboxes are unchecked (`[ ]`).
 - [ ] `Status` is `DRAFT` (do NOT start writing production code yet).
 
-Present a concise summary of the Plan, `ACCEPTANCE.md`, and the Dual-Track Project Dimension Matrix (if applicable) in the **user's language**, offer a 1-reply approval format (e.g., approve plan + install `#1, #2`, or approve plan and skip installs), then **STOP ONCE** and wait for explicit approval before entering Beat 2.
+Present a concise summary of the Plan, `ACCEPTANCE.md`, and the Dual-Track Project Dimension Matrix (if applicable) in the **user's language**, offer a 1-reply approval format (e.g., approve plan + install `#1, #2`, or approve plan and skip installs), then **STOP ONCE** and wait for explicit approval before entering Beat 2. Even if the opening prompt asks to *"complete and verify end-to-end before handing over"*, still stop once at this Beat 1 gate unless the user explicitly writes an opt-out phrase (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`).

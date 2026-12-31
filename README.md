@@ -1,6 +1,6 @@
-# Verified Vibe Coding (`v1.1.0`)
+# Verified Vibe Coding (`v1.1.1`)
 
-![Version](https://img.shields.io/badge/version-v1.1.0-2563eb)
+![Version](https://img.shields.io/badge/version-v1.1.1-2563eb)
 ![Platform](https://img.shields.io/badge/platform-Antigravity%20%7C%20Agent%20Skills-7c3aed)
 ![Stack](https://img.shields.io/badge/stack-stack--agnostic-059669)
 ![Architecture](https://img.shields.io/badge/context-progressive%20disclosure-0f172a)
@@ -244,6 +244,8 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
 
 - **Compatibility:** Built for **Google Antigravity** (`SKILL.md` + Progressive Disclosure) and aligned with the open **Agent Skills** layout (`agentskills.io`).
 - **Supported Project Types:** Web Apps, Mobile Apps, Backend APIs, CLI Tools, Automation/Data Scripts, and Libraries/SDKs.
+- **Release `v1.1.1`:**
+  - Enforced **Default-Strict Beat 1 Approval Gate** across `SKILL.md`, `kickoff-interview.md`, and `autonomous-loop-protocol.md` (Anti-Rationalization Table): one-shot prompts asking to "build and verify end-to-end" still stop once for Beat 1 approval unless the user provides an explicit opt-out (e.g., `"auto-approve Beat 1"` / `"skip Beat 1 approval"`) or is in Resume Mode.
 - **Release `v1.1.0`:**
   - **Trigger-Only Frontmatter & Bugfix:** Shortened `SKILL.md` YAML `description` to prevent the Description Shortcut Trap and reduce idle token cost; removed duplicate `Step 1B` section in `ecosystem-discovery.md`.
   - **Brownfield Context Map & Governance Awareness:** `Step 0` now detects `AGENTS.md`, `CLAUDE.md`, and `CONSTITUTION.md`, captures a 4-line Brownfield Context Map in `ACCEPTANCE.md`, and verifies alignment via a **Cross-Artifact Traceability Check** before Beat 1 approval.
