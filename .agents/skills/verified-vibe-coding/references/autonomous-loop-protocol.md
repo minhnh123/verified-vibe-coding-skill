@@ -192,14 +192,17 @@ Include these sections concisely in the user's language *(in `Plain` style, lead
 3. **Layer 2 Verification Evidence:** Exact command, exit code, and 1-line summary for each `GATE-01`..`GATE-07` (including any `N/A` rationale). Mention total repair rounds used (`<total> / 15`).
 4. **Deferred `SHOULD` Items (if any):** Explicitly list anything optional left out.
 5. **Layer 3 — `Human Check` (For User Review):** Present the unchecked subjective items cleanly so the user can inspect UI/UX/copy/domain feel.
-6. **How to Run Locally:** Exact copy-pasteable command(s) + clickable link to `ACCEPTANCE.md`.
+6. **Product Usage Guide (How to Open & Use):** Exact start/open step (e.g., double-click `index.html`/`start.bat` or copy-paste command), a concise **3–5 step everyday usage guide** covering the primary workflows and where data is saved, plus a clickable link to `ACCEPTANCE.md`.
+7. **Next-Step Proposals & Evolution Directions (Opt-In for Mode C):**
+   - **If any Beat 1 proposals remain unapproved/deferred** (deferred `SHOULD` items, unchosen Domain Engineering Upgrades, skipped add-on skills, or v2 `Out of Scope` candidates): list the **top 2–4 remaining items** as numbered options and ask if the user wants to add any of them now via **Mode C — Fast Iterate**.
+   - **If all Beat 1 proposals were already approved and shipped:** generate **2–3 fresh, high-value proposals & next-stage product directions** tailored to the finished app (numbered options) so the user can pick `#1`/`#2` to keep evolving — or stop here if satisfied. Never start implementing follow-up proposals without user confirmation.
 
 ### When `PREVIEW_READY` (`Quick Preview` Profile)
 Include these sections concisely in the user's language:
 1. **Verdict & Scope:** `PREVIEW_READY` status *(NOT `PASSED`)*, what was built, and key files created/modified.
 2. **Checks Run:** Exact commands and exit codes for `GATE-01`..`GATE-03` (`GATE-04` if configured), Browser-First `GATE-07`, and Vibe Security Check #1 (Secrets & Env Hygiene).
 3. **Intentionally Skipped:** Explicitly state that unit/integration tests (`GATE-05`/`GATE-06`), Security Checks #2–#5, and the Independent Two-Stage Verifier were skipped.
-4. **Layer 3 — `Human Check` & Upgrade Path:** Unchecked subjective items, local run command, clickable link to `ACCEPTANCE.md`, and the 1-reply upgrade prompt (*"Upgrade to Verified"*).
+4. **Product Usage Guide, `Human Check` & Next-Step Choices:** Concise steps to open and try the main flows, unchecked Layer 3 items, clickable link to `ACCEPTANCE.md`, and numbered next steps (`1.` *"Upgrade to Verified"* · `2.` Add unapproved proposals or fresh next-stage directions · `3.` Stop here).
 
 ### When `BLOCKED`
 Include these sections concisely in the user's language:
@@ -233,7 +236,7 @@ Use this mode when the repository already has `ACCEPTANCE.md` (`Status: PASSED` 
 2. **Read & Record Delta:** Read `ACCEPTANCE.md` (preserving `Verification Profile`), update or append delta `AC-XXX` rows, set `Status: IN_PROGRESS`, and post a concise 2–3 line delta summary.
 3. **Minimal Gate:** Pause for explicit approval **only** if the change triggers **Rule 4** (architectural deviation) or a **Safety Guardrail**; otherwise proceed immediately.
 4. **Edit & Verify Freshly:** Use Git checkpoint hygiene and Rules 1–3; add/update paired tests in `Verified` profile; run affected `Static → Logic → Runtime` gates + regression checks freshly (`IDENTIFY → RUN → READ → VERIFY → CLAIM`). In `Verified` profile, run the Independent Two-Stage Verifier if `>= 3` source files changed or security-sensitive paths were modified.
-5. **Report:** Return a concise delta `PASSED` (or `PREVIEW_READY`) report with updated Layer 3 items.
+5. **Report:** Return a concise delta `PASSED` (or `PREVIEW_READY`) report with updated usage steps (for added/changed flows), Layer 3 items, and remaining unapproved proposals (or fresh next-stage directions if all prior proposals are now shipped).
 
 ### Upgrading `PREVIEW_READY` → `Verified`
 When the user asks to upgrade a `PREVIEW_READY` project to `Verified`, update `Verification Profile: Verified` in `ACCEPTANCE.md`, replace `N/A — Quick Preview profile` on `GATE-05`/`GATE-06` with real test commands, strip 100% of any temporary preview mocks, write paired automated tests for all `MUST` ACs, run full `Static → Logic → Runtime` verification + full 5-check Vibe Security Baseline + Independent Two-Stage Verifier, and finish with a Section 7 `PASSED` report.
