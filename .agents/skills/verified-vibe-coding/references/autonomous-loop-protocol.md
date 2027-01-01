@@ -199,9 +199,9 @@ Include these sections concisely in the user's language *(in `Plain` style: lead
    - **Fresh Next-Stage Evolution Directions (When all quick v1 proposals/upgrades were already approved & shipped):** In addition to surfacing relevant deferred `Out of Scope` v2 paths, generate **2–3 fresh, high-value proposals** tailored to the finished app as numbered options so the user can pick `#1`/`#2` to keep evolving — or stop here if satisfied. Never start implementing follow-up proposals without user confirmation.
 
 ### When `PREVIEW_READY` (`Quick Preview` Profile)
-Include these sections concisely in the user's language:
+Include these sections concisely in the user's language *(in `Plain` style: replace `GATE-XX` command walls with a short plain check summary behind the clickable `ACCEPTANCE.md` link, and leak zero internal/dev jargon — such as `localStorage`, `DOM`, `CDP`, `Mode C`, `Rule 4`, `Layer 1–3`, `Human Check` — anywhere in the reply, including closing notes)*:
 1. **Verdict & Scope:** `PREVIEW_READY` status *(NOT `PASSED`)*, what was built, and key files created/modified.
-2. **Checks Run:** Exact commands and exit codes for `GATE-01`..`GATE-03` (`GATE-04` if configured), Browser-First `GATE-07`, and Vibe Security Check #1 (Secrets & Env Hygiene).
+2. **Checks Run:** Exact commands and exit codes for `GATE-01`..`GATE-03` (`GATE-04` if configured), `GATE-07` (Browser-First for Web UIs), and Vibe Security Check #1 (Secrets & Env Hygiene).
 3. **Intentionally Skipped:** Explicitly state that unit/integration tests (`GATE-05`/`GATE-06`), Security Checks #2–#5, and the Independent Two-Stage Verifier were skipped.
 4. **Product Usage Guide, `Human Check` & Next-Step Choices:** Concise steps to open and try the main flows, numbered Layer 3 user-review items in chat (never raw `- [ ]` checkboxes; keep `- [ ]` unchecked in `ACCEPTANCE.md`, zero dev jargon in `Plain` style) with a 1-line feedback hint, clickable link to `ACCEPTANCE.md`, and numbered next steps (`1.` *"Upgrade to Verified"* · `2.` Add unapproved proposals or fresh next-stage directions · `3.` Stop here).
 

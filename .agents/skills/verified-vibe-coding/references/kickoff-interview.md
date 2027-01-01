@@ -75,7 +75,7 @@ When the user's initial request is broad, high-level, or non-technical (e.g., "b
 ### Adaptive Communication Style (Auto-Detected, Zero Extra Questions)
 
 Detect tone automatically from the opening prompt and workspace scan — **never** ask users to self-rate their technical skill level:
-- **`Plain` style:** Auto-select when the prompt is vague, broad, or non-technical (no explicit stack, API, or schema specs). Phrase questions in everyday user-language terms and keep infrastructure choices behind simple `(Recommended)` defaults.
+- **`Plain` style:** Auto-select when the prompt is vague, broad, or non-technical (no explicit stack, API, or schema specs). Phrase questions in everyday user-language terms and keep infrastructure choices behind simple `(Recommended)` defaults. Keep every part of a `Plain`-style reply — including defaults and any closing notes — free of low-level dev jargon (`localStorage`, `DOM`, `CDP`, `API`, `unit/integration`, `AC-XXX`, `GATE-XX`, `Mode C`, `Rule 4`); use everyday phrasing (e.g., "browser storage" / "bộ nhớ trình duyệt") instead.
 - **`Technical` style:** Auto-select for `Brownfield` repos or prompts specifying concrete stack, API, or schema requirements. Use concise engineering terminology.
 
 ### Optional Execution Toggles (Folded Into Beat 1)
