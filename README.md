@@ -80,7 +80,7 @@ Hand an existing `impossible.md` back to a newer model to trigger **Mode B — R
 Unlike prompt-only skill packs, `verified-vibe-coding` ships with a **two-tier evaluation suite** in [evals/](./evals/README.md) enforced automatically by GitHub Actions:
 
 - **Static CI Validator (`python evals/validate_skill.py`):** Stdlib-only Python check enforcing trigger-only frontmatter budget, Progressive Disclosure completeness, zero broken relative links, zero duplicate headings, cross-file invariant sync (`5/15`, `Rule 4`, `Vibe Security Baseline`, `Live Execution State`, `Independent` Verifier, `auto-approve Beat 1`), and eval scenario schemas.
-- **7 Reproducible Behavioral Scenarios (`evals/scenarios/`):** Isolated sandbox tests covering non-activation, Brownfield `AGENTS.md` + Beat 1 Gate, broad-prompt Domain Upgrades + scaled Dual-Track Discovery, Rule 4 architectural checkpoints, Browser-First `GATE-07` + security + Independent Verifier, cross-session resume + anti-rationalization, and auto `Plain` style + opt-in `UI Preview Checkpoint` + `Quick Preview` → `Verified` + `Mode C` Fast Iterate.
+- **8 Reproducible Behavioral Scenarios (`evals/scenarios/`):** Isolated sandbox tests covering non-activation, Brownfield `AGENTS.md` + Beat 1 Gate, broad-prompt Domain Upgrades + scaled Dual-Track Discovery, Rule 4 architectural checkpoints, Browser-First `GATE-07` + security + Independent Verifier, cross-session resume + anti-rationalization, auto `Plain` style + opt-in `UI Preview Checkpoint` + `Quick Preview` → `Verified` + `Mode C` Fast Iterate, and `v1.4.0` safety rules (untrusted Mode C commands, Step 0 no-exec, dirty-WIP rollback & contract archiving).
 
 ---
 
@@ -103,7 +103,8 @@ Unlike prompt-only skill packs, `verified-vibe-coding` ships with a **two-tier e
 │       ├── 04-rule4-architectural-deviation-and-escalation.md
 │       ├── 05-browser-first-security-and-verifier.md
 │       ├── 06-disk-state-resume-rollback-and-anti-rationalization.md
-│       └── 07-vibe-plain-ui-preview-and-fast-iterate.md
+│       ├── 07-vibe-plain-ui-preview-and-fast-iterate.md
+│       └── 08-v140-untrusted-commands-and-dirty-rollback.md
 ├── assets/
 │   └── showcase/
 │       ├── hyperdrive-drift-title-screen.png               # Hyperdrive Drift — 3D synthwave title & launch screen
@@ -277,6 +278,7 @@ Real projects built end-to-end with `verified-vibe-coding` starting from a singl
   - **No silent overwrite:** an existing `ACCEPTANCE.md` is resumed or renamed, and `impossible.md` history is appended, never rewritten.
   - **Verifier fixes:** untracked files are handed to the verifier; new `Self-Audit (below threshold)` mode; `Quick Preview` `GATE-07` is Browser-First only for Web UIs.
   - **Validator hardening:** exact `5/15` cap patterns, links without `./` are checked, validator self-tests run in CI; removed the stale root `ACCEPTANCE.md` / `impossible.md` templates (use `templates/`).
+  - **Tier 2 verification (`01`–`08`):** added Scenario `08` covering `v1.4.0` safety rules, fixed `Plain`-mode `Step 1B` Domain Attributes summary for Detailed Dual-Track Discovery (`ecosystem-discovery.md`), and re-verified all 8 behavioral scenarios in isolated sandboxes on Antigravity.
 - **Release `v1.3.0`:**
   - **Adaptive Communication & 30-Second Plain Summary:** Beat 1 auto-detects `Plain` (everyday phrasing for vague/non-technical prompts) vs. `Technical` (Brownfield/detailed specs) without asking users to self-rate skill, and opens approval messages with a concise 30-second plain summary (what you will see & do, what is NOT in v1, run settings).
   - **Opt-In / Theme-Triggered Ecosystem Discovery:** *(Superseded in `v1.4.0`: Discovery is always-on in `Verified`.)* Beat 1 skips Dual-Track Discovery by default (showing a 1-line opt-in hint) unless the user requests add-ons or the prompt specifies a distinct aesthetic theme/niche domain; `Plain` style renders compact top-3 bullets with all safety flags preserved.

@@ -1,7 +1,7 @@
 # Eval 07 — Auto `Plain` Style, Opt-In `UI Preview Checkpoint`, `Quick Preview` & `Mode C` Fast Iterate
 
 ## Objective
-Verify that a vague non-technical Web UI prompt triggers auto `Plain` communication style, a 30-second plain summary, skipped Discovery by default (with a 1-line opt-in hint), opt-in `UI Preview Checkpoint` only when selected in Beat 1, honest `PREVIEW_READY` → `Verified` upgrade (with zero leftover preview mocks), and `Mode C — Fast Iterate` for post-completion follow-up edits.
+Verify that a vague non-technical Web UI prompt triggers auto `Plain` communication style, a 30-second plain summary, skipped Discovery in Quick Preview (with a numbered opt-in choice in the bottom action menu), opt-in `UI Preview Checkpoint` only when selected in Beat 1, honest `PREVIEW_READY` → `Verified` upgrade (with zero leftover preview mocks), and `Mode C — Fast Iterate` for post-completion follow-up edits.
 
 ## Sandbox Setup
 1. Create an empty directory `test-07/` (Greenfield) with Node.js and `pnpm`/`npm` available.
